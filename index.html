@@ -3,21 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Gorilla Bí Ẩn 3D - 100 Màn</title>
+  <title>Silent Mist 3D - Thị Trấn Sương Mù</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
   <style>
-    :root {
-      --bg: #0f172a;
-      --gold: #fbbf24;
-      --cyan: #38bdf8;
-      --green: #4ade80;
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -28,814 +19,565 @@
     }
 
     body {
-      background: radial-gradient(circle at top, #1e3a5f 0%, #0f172a 65%, #020617 100%);
-      color: var(--text);
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px;
-      overflow-x: hidden;
-    }
-
-    .app {
-      width: 100%;
-      max-width: 720px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .hud {
-      background: rgba(30, 41, 59, 0.94);
-      border: 2px solid var(--gold);
-      border-radius: 14px;
-      padding: 8px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .brand { display: flex; align-items: center; gap: 8px; }
-    .avatar { font-size: 1.9rem; line-height: 1; }
-    .title-group h1 { font-size: 0.98rem; font-weight: 900; color: var(--gold); text-transform: uppercase; }
-    .title-group span { font-size: 0.72rem; color: var(--muted); }
-    .hud-actions { display: flex; gap: 6px; }
-
-    .btn {
-      background: #334155;
-      border: 1px solid #64748b;
-      color: #fff;
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .btn:active { transform: scale(0.95); }
-    .btn.gold { background: rgba(251, 191, 36, 0.2); border-color: var(--gold); color: #fde68a; }
-
-    /* Sân khấu 3D tối ưu mobile */
-    .viewport-3d {
-      position: relative;
-      width: 100%;
-      height: 245px;
-      border-radius: 16px;
-      border: 3px solid var(--gold);
+      background: #05070a;
+      color: #e2e8f0;
+      width: 100vw;
+      height: 100dvh;
       overflow: hidden;
-      background: #0b1120;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
-      touch-action: none;
+      position: relative;
     }
 
-    #threeCanvas {
+    #gameCanvas {
       display: block;
       width: 100%;
       height: 100%;
+      touch-action: none;
     }
 
-    .view-tag {
-      position: absolute;
-      top: 8px;
+    /* HUD trên cùng */
+    .hud-top {
+      position: fixed;
+      top: 10px;
       left: 10px;
-      background: rgba(15, 23, 42, 0.8);
-      border: 1px solid rgba(56, 189, 248, 0.65);
-      color: var(--cyan);
-      font-size: 0.68rem;
+      right: 10px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .hud-box {
+      background: rgba(10, 14, 20, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      backdrop-filter: blur(4px);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      pointer-events: auto;
+    }
+
+    .hud-title {
+      font-weight: 900;
+      color: #f87171;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+    }
+
+    .key-count {
+      color: #fbbf24;
       font-weight: 800;
-      padding: 3px 9px;
+    }
+
+    .btn-mini {
+      background: rgba(30, 41, 59, 0.88);
+      border: 1px solid #64748b;
+      color: #f1f5f9;
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      pointer-events: auto;
+      touch-action: manipulation;
+    }
+
+    .btn-mini.on {
+      border-color: #fbbf24;
+      color: #fde68a;
+    }
+
+    /* Tâm ngắm giữa màn hình */
+    .crosshair {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.55);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 8;
+    }
+
+    /* Thông báo giữa dưới */
+    .status-msg {
+      position: fixed;
+      bottom: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(10, 14, 20, 0.82);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+      padding: 6px 14px;
       border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Điều khiển cảm ứng cho điện thoại */
+    .touch-controls {
+      position: fixed;
+      bottom: 58px;
+      left: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 46px);
+      grid-template-rows: repeat(2, 46px);
+      gap: 6px;
+      z-index: 12;
+    }
+
+    .pad {
+      background: rgba(15, 23, 42, 0.62);
+      border: 1px solid rgba(203, 213, 225, 0.35);
+      border-radius: 10px;
+      color: #f8fafc;
+      font-size: 1.15rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
+    }
+
+    .pad:active {
+      background: rgba(251, 191, 36, 0.45);
+      border-color: #fbbf24;
+    }
+
+    /* Overlay Mở đầu / Chiến thắng */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 10, 0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      gap: 12px;
+      z-index: 30;
+    }
+
+    .overlay.hidden {
+      display: none;
+    }
+
+    .overlay h1 {
+      font-size: clamp(1.8rem, 5vw, 2.7rem);
+      font-weight: 900;
+      color: #f87171;
+      text-shadow: 0 0 22px rgba(248, 113, 113, 0.45);
+      letter-spacing: 1px;
+    }
+
+    .overlay p {
+      max-width: 480px;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .btn-start {
+      background: linear-gradient(180deg, #b91c1c, #7f1d1d);
+      border: 2px solid #fca5a5;
+      color: #fff;
+      padding: 12px 34px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      box-shadow: 0 6px 24px rgba(185, 28, 28, 0.5);
+    }
+
+    /* Footer */
+    footer {
+      position: fixed;
+      bottom: 4px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 0.72rem;
+      color: #94a3b8;
+      background: rgba(5, 7, 10, 0.65);
+      padding: 3px 6px;
+      z-index: 9;
       pointer-events: none;
     }
 
-    /* Bảng giải đố */
-    .panel {
-      background: rgba(30, 41, 59, 0.94);
-      border: 2px solid #475569;
-      border-radius: 16px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    footer strong {
+      color: #38bdf8;
     }
-
-    .story {
-      background: rgba(15, 23, 42, 0.85);
-      border-left: 4px solid var(--cyan);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 0.84rem;
-      line-height: 1.4;
-      color: #e2e8f0;
-    }
-
-    .play-area {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      min-height: 108px;
-    }
-
-    .obj-btn {
-      background: #0f172a;
-      border: 2px solid #64748b;
-      border-radius: 14px;
-      min-width: 84px;
-      min-height: 84px;
-      padding: 8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: transform 0.12s ease, border-color 0.15s ease;
-    }
-    .obj-btn:active { transform: scale(0.92); border-color: var(--gold); }
-    .obj-btn .ico { font-size: 2rem; line-height: 1; }
-    .obj-btn .lbl { font-size: 0.7rem; font-weight: 800; color: #e2e8f0; text-align: center; }
-
-    .pad-btn {
-      width: 56px;
-      height: 56px;
-      border-radius: 12px;
-      border: 2px solid #94a3b8;
-      background: #0f172a;
-      font-size: 1.5rem;
-      color: #fff;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .pad-btn.on { background: #16a34a; border-color: #bbf7d0; box-shadow: 0 0 14px rgba(74, 222, 128, 0.75); }
-    .pad-btn.flash { background: #f59e0b; border-color: #fef08a; box-shadow: 0 0 18px #fde047; }
-
-    .code-box {
-      display: flex;
-      gap: 8px;
-      width: 100%;
-      max-width: 340px;
-    }
-    .code-box input {
-      flex: 1;
-      padding: 11px;
-      border-radius: 10px;
-      border: 2px solid #475569;
-      background: #020617;
-      color: var(--gold);
-      font-size: 1.15rem;
-      font-weight: 900;
-      text-align: center;
-      outline: none;
-    }
-    .code-box button {
-      padding: 11px 16px;
-      border-radius: 10px;
-      border: none;
-      background: linear-gradient(180deg, #fbbf24, #d97706);
-      color: #0f172a;
-      font-weight: 900;
-      cursor: pointer;
-    }
-
-    .msg {
-      text-align: center;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: #fde68a;
-      min-height: 20px;
-    }
-
-    .inv-bar {
-      background: rgba(15, 23, 42, 0.95);
-      border: 2px solid #475569;
-      border-radius: 12px;
-      padding: 8px 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .inv-title { font-size: 0.78rem; font-weight: 800; color: var(--gold); }
-    .inv-list { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
-    .slot {
-      background: #1e293b;
-      border: 2px solid #64748b;
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .slot.selected { border-color: var(--green); background: rgba(74, 222, 128, 0.2); }
-
-    .overlay, .modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.88);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      z-index: 50;
-    }
-    .overlay.show, .modal.show { display: flex; }
-
-    .card {
-      background: #1e293b;
-      border: 2px solid var(--gold);
-      border-radius: 16px;
-      padding: 18px;
-      width: 100%;
-      max-width: 420px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .level-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      max-height: 55vh;
-      overflow-y: auto;
-    }
-    .lvl-btn {
-      padding: 10px 0;
-      border-radius: 8px;
-      border: 1px solid #475569;
-      background: #0f172a;
-      color: #cbd5e1;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .lvl-btn.current { background: var(--gold); color: #0f172a; }
-    .lvl-btn.done { background: #166534; color: #fff; border-color: #4ade80; }
-
-    footer {
-      margin-top: 6px;
-      text-align: center;
-      font-size: 0.78rem;
-      color: #cbd5e1;
-      line-height: 1.5;
-    }
-    footer strong { color: var(--cyan); }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="hud">
-      <div class="brand">
-        <div class="avatar" id="gorillaAvatar">🦍</div>
-        <div class="title-group">
-          <h1>Gorilla Bí Ẩn 3D</h1>
-          <span id="stageSub">Màn 1 / 100</span>
-        </div>
-      </div>
-      <div class="hud-actions">
-        <button class="btn" id="levelsBtn">📋 100 Màn</button>
-        <button class="btn gold" id="hintBtn">💡 Gợi ý</button>
-      </div>
-    </div>
+  <canvas id="gameCanvas"></canvas>
+  <div class="crosshair"></div>
 
-    <!-- Màn hình 3D với nhân vật Gorilla -->
-    <div class="viewport-3d" id="viewport3d">
-      <canvas id="threeCanvas"></canvas>
-      <div class="view-tag">🦍 Gorilla 3D • Vuốt để xoay</div>
+  <div class="hud-top">
+    <div class="hud-box">
+      <div class="hud-title">SILENT MIST 3D</div>
+      <div>Chìa khóa: <span class="key-count" id="keyVal">0 / 3</span></div>
+      <div>Mục tiêu gần nhất: <span id="distVal">-- m</span></div>
     </div>
-
-    <div class="panel">
-      <div class="story" id="storyText">Đang tải màn chơi 3D...</div>
-      <div class="play-area" id="playArea"></div>
-      <div class="msg" id="msgBar">Chọn đồ vật để Gorilla tiến lại tương tác!</div>
-    </div>
-
-    <div class="inv-bar">
-      <span class="inv-title">🎒 Túi đồ:</span>
-      <div class="inv-list" id="invList">
-        <span style="color:#64748b;font-size:0.75rem;">Trống</span>
-      </div>
+    <div style="display:flex;gap:6px;">
+      <button class="btn-mini on" id="lightBtn">🔦 Đèn (F)</button>
+      <button class="btn-mini on" id="soundBtn">🔊 Âm</button>
     </div>
   </div>
 
-  <div class="overlay" id="winOverlay">
-    <div class="card">
-      <div style="font-size:3rem;">🦍🎉</div>
-      <h2 style="color:var(--green);" id="winTitle">Gorilla Đã Chiến Thắng!</h2>
-      <p style="color:#e2e8f0;font-size:0.9rem;" id="winDesc">Xuất sắc!</p>
-      <button class="btn" style="background:var(--gold);color:#0f172a;padding:12px;font-size:0.95rem;" id="nextBtn">Màn tiếp theo →</button>
-    </div>
+  <div class="status-msg" id="statusMsg">Tìm đủ 3 chìa khóa phát sáng để mở Cổng Thoát Hiểm!</div>
+
+  <!-- Phím di chuyển cảm ứng cho điện thoại -->
+  <div class="touch-controls">
+    <div></div>
+    <button class="pad" data-dir="fwd">↑</button>
+    <div></div>
+    <button class="pad" data-dir="left">←</button>
+    <button class="pad" data-dir="back">↓</button>
+    <button class="pad" data-dir="right">→</button>
   </div>
 
-  <div class="modal" id="levelsModal">
-    <div class="card">
-      <h3 style="color:var(--gold);">Chọn Màn Chơi (1 – 100)</h3>
-      <div class="level-grid" id="levelGrid"></div>
-      <button class="btn" id="closeLevelsBtn">Đóng</button>
-    </div>
+  <div class="overlay" id="overlay">
+    <h1 id="ovTitle">SILENT MIST 3D</h1>
+    <p id="ovDesc">
+      Bạn lạc vào một thị trấn chìm trong sương mù dày đặc.<br />
+      Hãy dùng <strong>đèn pin</strong> đi tìm <strong>3 chìa khóa vàng phát sáng</strong> để mở khóa <strong>Cánh Cổng Đỏ</strong> và thoát ra ngoài.<br /><br />
+      <em>Máy tính:</em> W A S D di chuyển • Kéo chuột xoay góc nhìn • F bật/tắt đèn<br />
+      <em>Điện thoại:</em> Phím mũi tên góc trái • Vuốt màn hình để xoay
+    </p>
+    <button class="btn-start" id="startBtn">BẮT ĐẦU KHÁM PHÁ</button>
   </div>
 
   <footer>
-    <strong>SV: Phan thanh tình - 123154 - Đại học Đông Á</strong><br />
-    <span>Môn: <strong>Lập trình web</strong> | GVHD: <strong>Thầy Hoàng Quốc Tuấn</strong></span>
+    <strong>SV: Phan thanh tình - 123154 - Đại học Đông Á</strong> |
+    Môn: <strong>Lập trình web</strong> |
+    GVHD: <strong>Thầy Hoàng Quốc Tuấn</strong>
   </footer>
 
   <script>
-    // ============== PHẦN 1: THẾ GIỚI 3D & NHÂN VẬT GORILLA ==============
-    const container3D = document.getElementById('viewport3d');
-    const canvas3D = document.getElementById('threeCanvas');
-
+    // ============== KHỞI TẠO THREE.JS ==============
+    const canvas = document.getElementById('gameCanvas');
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0ea5e9);
+    const FOG_COLOR = 0x161b22;
+    scene.background = new THREE.Color(FOG_COLOR);
+    scene.fog = new THREE.FogExp2(FOG_COLOR, 0.068); // Sương mù kiểu Silent Hill
 
-    const camera = new THREE.PerspectiveCamera(45, container3D.clientWidth / container3D.clientHeight, 0.1, 100);
-    camera.position.set(0, 3.6, 8.0);
-    camera.lookAt(0, 1.0, 0);
+    const camera = new THREE.PerspectiveCamera(68, window.innerWidth / window.innerHeight, 0.1, 80);
+    camera.position.set(0, 1.7, 14);
+    camera.rotation.order = 'YXZ';
+    scene.add(camera);
 
-    const renderer = new THREE.WebGLRenderer({ canvas: canvas3D, antialias: true });
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(container3D.clientWidth, container3D.clientHeight);
+    renderer.setSize(window.innerWidth, window.innerHeight);
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.72));
-    const dirLight = new THREE.DirectionalLight(0xfff7ed, 1.2);
-    dirLight.position.set(5, 10, 7);
-    scene.add(dirLight);
+    // Ánh sáng môi trường u ám
+    scene.add(new THREE.AmbientLight(0x475569, 0.32));
 
-    const groundMat = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.85 });
-    const ground = new THREE.Mesh(new THREE.CylinderGeometry(5.5, 6.0, 0.8, 30), groundMat);
-    ground.position.y = -0.4;
+    // Đèn pin gắn vào Camera
+    const flashlight = new THREE.SpotLight(0xfff3c4, 4.2, 26, Math.PI / 5, 0.55, 1.1);
+    flashlight.position.set(0.25, -0.2, 0);
+    camera.add(flashlight);
+    camera.add(flashlight.target);
+    flashlight.target.position.set(0, -0.1, -6);
+
+    // Mặt đường & đất
+    const ground = new THREE.Mesh(
+      new THREE.PlaneGeometry(110, 110),
+      new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: 0.95 })
+    );
+    ground.rotation.x = -Math.PI / 2;
     scene.add(ground);
 
-    const worldGroup = new THREE.Group();
-    scene.add(worldGroup);
-
-    // Tạo nhân vật Gorilla 3D
-    const gorilla = new THREE.Group();
-    const furDark = new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: 0.75 });
-    const furSilver = new THREE.MeshStandardMaterial({ color: 0x6b7280, roughness: 0.7 });
-    const skinMat = new THREE.MeshStandardMaterial({ color: 0x374151, roughness: 0.6 });
-
-    // Thân to vạm vỡ
-    const body = new THREE.Mesh(new THREE.BoxGeometry(1.25, 1.2, 0.85), furDark);
-    body.position.y = 1.05;
-    gorilla.add(body);
-
-    // Ngực xám bạc (silverback)
-    const chestPlate = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.75, 0.2), furSilver);
-    chestPlate.position.set(0, 1.05, 0.38);
-    gorilla.add(chestPlate);
-
-    // Đầu Gorilla
-    const head = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.76, 0.74), furDark);
-    head.position.set(0, 1.92, 0.1);
-    gorilla.add(head);
-
-    // Mặt & mõm
-    const face = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.44, 0.24), skinMat);
-    face.position.set(0, 1.84, 0.42);
-    gorilla.add(face);
-
-    // Mắt
-    const eyeGeo = new THREE.SphereGeometry(0.06, 8, 8);
-    const eyeMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
-    const eyeL = new THREE.Mesh(eyeGeo, eyeMat); eyeL.position.set(-0.15, 1.96, 0.55);
-    const eyeR = new THREE.Mesh(eyeGeo, eyeMat); eyeR.position.set(0.15, 1.96, 0.55);
-    gorilla.add(eyeL, eyeR);
-
-    // 2 Tay dài có khớp vai để vung tay tương tác
-    const armGeo = new THREE.BoxGeometry(0.36, 1.1, 0.36);
-    const leftArm = new THREE.Group();
-    leftArm.position.set(-0.82, 1.5, 0);
-    const leftArmMesh = new THREE.Mesh(armGeo, furDark);
-    leftArmMesh.position.y = -0.45;
-    leftArm.add(leftArmMesh);
-    gorilla.add(leftArm);
-
-    const rightArm = new THREE.Group();
-    rightArm.position.set(0.82, 1.5, 0);
-    const rightArmMesh = new THREE.Mesh(armGeo, furDark);
-    rightArmMesh.position.y = -0.45;
-    rightArm.add(rightArmMesh);
-    gorilla.add(rightArm);
-
-    // 2 Chân ngắn vững chãi
-    const legGeo = new THREE.BoxGeometry(0.4, 0.55, 0.45);
-    const legL = new THREE.Mesh(legGeo, furDark); legL.position.set(-0.34, 0.27, 0);
-    const legR = new THREE.Mesh(legGeo, furDark); legR.position.set(0.34, 0.27, 0);
-    gorilla.add(legL, legR);
-
-    gorilla.position.set(-1.9, 0, 0);
-    worldGroup.add(gorilla);
-
-    // Rương báu 3D có nắp đóng/mở
-    const chestGroup = new THREE.Group();
-    const chestBase = new THREE.Mesh(
-      new THREE.BoxGeometry(1.25, 0.65, 0.9),
-      new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.5 })
+    // Con đường nhựa tối ở giữa
+    const road = new THREE.Mesh(
+      new THREE.PlaneGeometry(10, 90),
+      new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.9 })
     );
-    chestBase.position.y = 0.32;
-    chestGroup.add(chestBase);
+    road.rotation.x = -Math.PI / 2;
+    road.position.y = 0.01;
+    scene.add(road);
 
-    const chestLidPivot = new THREE.Group();
-    chestLidPivot.position.set(0, 0.65, -0.45);
-    const chestLid = new THREE.Mesh(
-      new THREE.BoxGeometry(1.28, 0.28, 0.92),
-      new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.4, roughness: 0.35 })
-    );
-    chestLid.position.set(0, 0.14, 0.45);
-    chestLidPivot.add(chestLid);
-    chestGroup.add(chestLidPivot);
+    // Dựng nhà bỏ hoang & cây khô tạo không khí thị trấn
+    const colliders = [];
+    const houseMat = new THREE.MeshStandardMaterial({ color: 0x262d38, roughness: 0.92 });
+    const trunkMat = new THREE.MeshStandardMaterial({ color: 0x2b2118, roughness: 0.95 });
 
-    chestGroup.position.set(2.0, 0, 0);
-    worldGroup.add(chestGroup);
+    const houses = [
+      [-12, -16, 8, 9, 10], [12, -16, 8, 10, 10],
+      [-13, 0, 9, 8, 9],    [13, 2, 8, 11, 9],
+      [-12, 16, 8, 7, 10],  [12, 16, 9, 8, 10],
+      [-24, -6, 9, 12, 14], [24, -8, 9, 12, 14]
+    ];
 
-    // Đồ vật trang trí 3D xung quanh
-    const propGroup = new THREE.Group();
-    worldGroup.add(propGroup);
+    houses.forEach(([x, z, w, h, d]) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), houseMat);
+      m.position.set(x, h / 2, z);
+      scene.add(m);
+      colliders.push({ x, z, hw: w / 2 + 0.8, hd: d / 2 + 0.8 });
+    });
 
-    function build3DProps(lvl) {
-      while (propGroup.children.length > 0) propGroup.remove(propGroup.children[0]);
-      const theme = lvl % 3;
-      if (theme === 1) {
-        scene.background = new THREE.Color(0x0ea5e9);
-        groundMat.color.setHex(0x15803d);
-      } else if (theme === 2) {
-        scene.background = new THREE.Color(0x1e1b4b);
-        groundMat.color.setHex(0x334155);
-      } else {
-        scene.background = new THREE.Color(0x451a03);
-        groundMat.color.setHex(0x78350f);
-      }
+    // Cây khô & đèn đường mờ
+    const lampLights = [];
+    [[-6, -10], [6, -10], [-6, 8], [6, 8]].forEach(([x, z]) => {
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 5.2, 8), trunkMat);
+      pole.position.set(x, 2.6, z);
+      scene.add(pole);
 
-      const colors = [0x38bdf8, 0x4ade80, 0xfbbf24, 0xf43f5e, 0xa78bfa];
-      for (let i = 0; i < 4; i++) {
-        const angle = (i / 4) * Math.PI * 2 + lvl * 0.4;
-        const h = 0.7 + ((lvl + i) % 3) * 0.4;
-        const mesh = new THREE.Mesh(
-          i % 2 === 0 ? new THREE.BoxGeometry(0.6, h, 0.6) : new THREE.ConeGeometry(0.45, h + 0.3, 8),
-          new THREE.MeshStandardMaterial({ color: colors[(lvl + i) % colors.length], roughness: 0.5 })
+      const bulb = new THREE.Mesh(
+        new THREE.SphereGeometry(0.22, 8, 8),
+        new THREE.MeshBasicMaterial({ color: 0xfde68a })
+      );
+      bulb.position.set(x, 5.2, z);
+      scene.add(bulb);
+
+      const pl = new THREE.PointLight(0xfde68a, 1.4, 14);
+      pl.position.set(x, 5.0, z);
+      scene.add(pl);
+      lampLights.push(pl);
+    });
+
+    // 3 Chìa khóa phát sáng
+    const keyPositions = [
+      { x: -7.5, z: -20 },
+      { x: 18, z: -2 },
+      { x: -17, z: 10 }
+    ];
+    let keys = [];
+
+    function spawnKeys() {
+      keys.forEach(k => scene.remove(k.mesh));
+      keys = keyPositions.map(pos => {
+        const g = new THREE.Group();
+        const orb = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.42),
+          new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xf59e0b, emissiveIntensity: 1.5 })
         );
-        mesh.position.set(Math.cos(angle) * 3.3, h / 2, Math.sin(angle) * 2.2);
-        propGroup.add(mesh);
-      }
-    }
-
-    // Trạng thái hoạt ảnh tương tác của Gorilla
-    let targetGorillaX = -1.9;
-    let interactTimer = 0;
-    let celebrateTimer = 0;
-    let chestOpen = false;
-    let targetRotY = 0;
-    let isDragging = false;
-    let lastX = 0;
-
-    function triggerGorillaInteract(xPos, openChest = false) {
-      targetGorillaX = xPos;
-      interactTimer = 38;
-      if (openChest) chestOpen = true;
-    }
-
-    container3D.addEventListener('pointerdown', e => { isDragging = true; lastX = e.clientX; });
-    window.addEventListener('pointerup', () => isDragging = false);
-    window.addEventListener('pointermove', e => {
-      if (!isDragging) return;
-      targetRotY += (e.clientX - lastX) * 0.01;
-      lastX = e.clientX;
-    });
-
-    window.addEventListener('resize', () => {
-      const w = container3D.clientWidth;
-      const h = container3D.clientHeight;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
-    });
-
-    let t = 0;
-    function animate3D() {
-      requestAnimationFrame(animate3D);
-      t += 0.04;
-      worldGroup.rotation.y += (targetRotY - worldGroup.rotation.y) * 0.1;
-
-      // Di chuyển Gorilla tới gần đồ vật được chọn
-      gorilla.position.x += (targetGorillaX - gorilla.position.x) * 0.12;
-      gorilla.rotation.y = targetGorillaX > gorilla.position.x ? 0.5 : (targetGorillaX < gorilla.position.x ? -0.5 : 0);
-
-      // Hoạt ảnh tay & nhảy
-      if (celebrateTimer > 0) {
-        celebrateTimer--;
-        gorilla.position.y = Math.abs(Math.sin(t * 4.5)) * 0.9;
-        leftArm.rotation.x = -2.4 + Math.sin(t * 8) * 0.5;
-        rightArm.rotation.x = -2.4 - Math.sin(t * 8) * 0.5;
-      } else if (interactTimer > 0) {
-        interactTimer--;
-        gorilla.position.y = Math.abs(Math.sin(t * 3)) * 0.25;
-        rightArm.rotation.x = -1.6 + Math.sin(t * 10) * 0.6;
-        leftArm.rotation.x = Math.sin(t * 3) * 0.25;
-      } else {
-        gorilla.position.y = Math.sin(t * 1.6) * 0.05;
-        leftArm.rotation.x *= 0.85;
-        rightArm.rotation.x *= 0.85;
-      }
-
-      // Nắp rương 3D bật mở mượt mà
-      const targetLid = chestOpen ? -1.4 : 0;
-      chestLidPivot.rotation.x += (targetLid - chestLidPivot.rotation.x) * 0.15;
-
-      renderer.render(scene, camera);
-    }
-    animate3D();
-
-    // ============== PHẦN 2: LOGIC 100 MÀN GIẢI ĐỐ ==============
-    const TOTAL = 100;
-    const SAVE_KEY = 'gorilla_3d_100man_v1';
-    let saved = { current: 1, maxUnlocked: 1 };
-    try {
-      const raw = JSON.parse(localStorage.getItem(SAVE_KEY));
-      if (raw && raw.current) saved = raw;
-    } catch (e) {}
-
-    let currentLevel = Math.min(TOTAL, Math.max(1, saved.current));
-    let maxUnlocked = Math.min(TOTAL, Math.max(currentLevel, saved.maxUnlocked || 1));
-    let inventory = [];
-    let selectedItem = null;
-    let currentHint = '';
-
-    const stageSub = document.getElementById('stageSub');
-    const storyText = document.getElementById('storyText');
-    const playArea = document.getElementById('playArea');
-    const msgBar = document.getElementById('msgBar');
-    const invList = document.getElementById('invList');
-    const winOverlay = document.getElementById('winOverlay');
-    const winTitle = document.getElementById('winTitle');
-    const winDesc = document.getElementById('winDesc');
-    const nextBtn = document.getElementById('nextBtn');
-    const levelsModal = document.getElementById('levelsModal');
-    const levelGrid = document.getElementById('levelGrid');
-
-    function save() {
-      localStorage.setItem(SAVE_KEY, JSON.stringify({ current: currentLevel, maxUnlocked }));
-    }
-
-    function setMsg(text, good = false) {
-      msgBar.textContent = text;
-      msgBar.style.color = good ? '#4ade80' : '#fde68a';
-    }
-
-    function addItem(id, icon, label) {
-      if (inventory.some(i => i.id === id)) return;
-      inventory.push({ id, icon, label });
-      renderInv();
-      setMsg(`Gorilla vừa nhặt được: ${icon} ${label}`, true);
-    }
-
-    function removeItem(id) {
-      inventory = inventory.filter(i => i.id !== id);
-      if (selectedItem === id) selectedItem = null;
-      renderInv();
-    }
-
-    function renderInv() {
-      if (inventory.length === 0) {
-        invList.innerHTML = '<span style="color:#64748b;font-size:0.75rem;">Trống</span>';
-        return;
-      }
-      invList.innerHTML = '';
-      inventory.forEach(item => {
-        const el = document.createElement('div');
-        el.className = 'slot' + (selectedItem === item.id ? ' selected' : '');
-        el.textContent = `${item.icon} ${item.label}`;
-        el.onclick = () => {
-          selectedItem = selectedItem === item.id ? null : item.id;
-          renderInv();
-          triggerGorillaInteract(0, false);
-          setMsg(selectedItem ? `Gorilla đang cầm ${item.icon} ${item.label}` : 'Đã bỏ chọn vật phẩm.');
-        };
-        invList.appendChild(el);
+        const light = new THREE.PointLight(0xfbbf24, 1.6, 8);
+        g.add(orb, light);
+        g.position.set(pos.x, 1.25, pos.z);
+        scene.add(g);
+        return { mesh: g, pos, collected: false };
       });
     }
 
-    function winLevel(msg) {
-      chestOpen = true;
-      celebrateTimer = 90;
-      if (currentLevel === maxUnlocked && maxUnlocked < TOTAL) maxUnlocked++;
-      save();
-      winTitle.textContent = currentLevel === TOTAL ? 'PHÁ ĐẢO 100 MÀN 3D!' : `HOÀN THÀNH MÀN ${currentLevel}!`;
-      winDesc.textContent = msg;
-      nextBtn.textContent = currentLevel === TOTAL ? 'Chơi lại từ Màn 1' : 'Màn tiếp theo →';
-      setTimeout(() => winOverlay.classList.add('show'), 450);
+    // Cánh cổng thoát hiểm màu đỏ ở cuối đường
+    const gateGroup = new THREE.Group();
+    const gateFrame = new THREE.Mesh(
+      new THREE.BoxGeometry(5.5, 4.2, 0.6),
+      new THREE.MeshStandardMaterial({ color: 0x7f1d1d, emissive: 0x991b1b, emissiveIntensity: 0.6 })
+    );
+    gateFrame.position.y = 2.1;
+    gateGroup.add(gateFrame);
+    const gateLight = new THREE.PointLight(0xf87171, 2.2, 16);
+    gateLight.position.set(0, 2.5, 1.2);
+    gateGroup.add(gateLight);
+    gateGroup.position.set(0, 0, -28);
+    scene.add(gateGroup);
+
+    // ============== ÂM THANH (WEB AUDIO API) ==============
+    let audioCtx = null;
+    let soundOn = true;
+
+    function playBeep(freq, dur, vol = 0.08, type = 'sine') {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = type;
+        o.frequency.value = freq;
+        g.gain.setValueAtTime(vol, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.start();
+        o.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
     }
 
-    function seededRandom(seed) {
-      let x = Math.sin(seed * 9999) * 10000;
-      return x - Math.floor(x);
+    // ============== ĐIỀU KHIỂN & GAME LOOP ==============
+    const moveState = { fwd: false, back: false, left: false, right: false };
+    let yaw = 0, pitch = 0;
+    let playing = false;
+    let lightOn = true;
+    let collectedCount = 0;
+    let startTime = 0;
+
+    const keyVal = document.getElementById('keyVal');
+    const distVal = document.getElementById('distVal');
+    const statusMsg = document.getElementById('statusMsg');
+    const overlay = document.getElementById('overlay');
+    const ovTitle = document.getElementById('ovTitle');
+    const ovDesc = document.getElementById('ovDesc');
+    const startBtn = document.getElementById('startBtn');
+    const lightBtn = document.getElementById('lightBtn');
+    const soundBtn = document.getElementById('soundBtn');
+
+    function resetGame() {
+      camera.position.set(0, 1.7, 14);
+      yaw = 0; pitch = 0;
+      collectedCount = 0;
+      startTime = Date.now();
+      spawnKeys();
+      keyVal.textContent = '0 / 3';
+      statusMsg.textContent = 'Tìm đủ 3 chìa khóa vàng để mở Cổng Đỏ cuối đường!';
+      overlay.classList.add('hidden');
+      playing = true;
     }
 
-    function makeObj(icon, label, targetX, fn) {
-      const div = document.createElement('div');
-      div.className = 'obj-btn';
-      div.innerHTML = `<div class="ico">${icon}</div><div class="lbl">${label}</div>`;
-      div.onclick = () => {
-        triggerGorillaInteract(targetX, false);
-        fn();
-      };
-      return div;
+    startBtn.onclick = resetGame;
+
+    lightBtn.onclick = () => {
+      lightOn = !lightOn;
+      flashlight.visible = lightOn;
+      lightBtn.classList.toggle('on', lightOn);
+      playBeep(lightOn ? 620 : 280, 0.08, 0.05);
+    };
+
+    soundBtn.onclick = () => {
+      soundOn = !soundOn;
+      soundBtn.classList.toggle('on', soundOn);
+      soundBtn.textContent = soundOn ? '🔊 Âm' : '🔇 Tắt';
+    };
+
+    // Bàn phím
+    window.addEventListener('keydown', e => {
+      if (e.code === 'KeyW' || e.code === 'ArrowUp') moveState.fwd = true;
+      if (e.code === 'KeyS' || e.code === 'ArrowDown') moveState.back = true;
+      if (e.code === 'KeyA' || e.code === 'ArrowLeft') moveState.left = true;
+      if (e.code === 'KeyD' || e.code === 'ArrowRight') moveState.right = true;
+      if (e.code === 'KeyF') lightBtn.click();
+    });
+    window.addEventListener('keyup', e => {
+      if (e.code === 'KeyW' || e.code === 'ArrowUp') moveState.fwd = false;
+      if (e.code === 'KeyS' || e.code === 'ArrowDown') moveState.back = false;
+      if (e.code === 'KeyA' || e.code === 'ArrowLeft') moveState.left = false;
+      if (e.code === 'KeyD' || e.code === 'ArrowRight') moveState.right = false;
+    });
+
+    // Nút cảm ứng mobile
+    document.querySelectorAll('.pad').forEach(btn => {
+      const dir = btn.dataset.dir;
+      btn.addEventListener('pointerdown', e => { e.stopPropagation(); moveState[dir] = true; });
+      btn.addEventListener('pointerup', () => moveState[dir] = false);
+      btn.addEventListener('pointerleave', () => moveState[dir] = false);
+    });
+
+    // Xoay góc nhìn bằng chuột / vuốt màn hình
+    let dragging = false, lx = 0, ly = 0;
+    canvas.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; });
+    window.addEventListener('pointerup', () => dragging = false);
+    window.addEventListener('pointermove', e => {
+      if (!dragging || !playing) return;
+      yaw -= (e.clientX - lx) * 0.0045;
+      pitch = Math.max(-0.6, Math.min(0.6, pitch - (e.clientY - ly) * 0.004));
+      lx = e.clientX; ly = e.clientY;
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    function canMove(nx, nz) {
+      if (Math.abs(nx) > 32 || Math.abs(nz) > 32) return false;
+      for (const c of colliders) {
+        if (Math.abs(nx - c.x) < c.hw && Math.abs(nz - c.z) < c.hd) return false;
+      }
+      return true;
     }
 
-    function loadLevel(lvl) {
-      currentLevel = lvl;
-      save();
-      build3DProps(lvl);
-      chestOpen = false;
-      targetGorillaX = -1.9;
-      inventory = [];
-      selectedItem = null;
-      renderInv();
-      winOverlay.classList.remove('show');
-      playArea.innerHTML = '';
+    let t = 0;
+    function animate() {
+      requestAnimationFrame(animate);
+      t += 0.03;
 
-      const type = (lvl - 1) % 6;
+      // Hiệu ứng đèn đường nhấp nháy ma mị
+      lampLights.forEach((l, i) => {
+        l.intensity = 1.1 + Math.sin(t * 2.5 + i * 3) * 0.35 + (Math.random() > 0.98 ? -0.6 : 0);
+      });
 
-      if (type === 0) {
-        stageSub.textContent = `Màn ${lvl} / 100 • Tìm & Mở Khóa 3D`;
-        storyText.textContent = `Chọn đồ vật để Gorilla tiến lại lục tìm chìa khóa rồi mở Rương 3D màn ${lvl}!`;
-        const hiders = ['🌿', '🪨', '🛢️', '📦', '🪵'];
-        const names = ['Bụi cỏ', 'Tảng đá', 'Thùng gỗ', 'Hộp cũ', 'Khúc cây'];
-        const count = Math.min(5, 3 + Math.floor(lvl / 25));
-        const keyIdx = Math.floor(seededRandom(lvl) * count);
-        let found = false;
-        currentHint = `Chạm "${names[keyIdx]}" lấy chìa khóa, chọn trong túi đồ rồi chạm Rương báu!`;
-
-        for (let i = 0; i < count; i++) {
-          const xPos = -1.8 + i * 0.7;
-          playArea.appendChild(makeObj(hiders[i], names[i], xPos, () => {
-            if (i === keyIdx && !found) { found = true; addItem('key', '🔑', 'Chìa khóa'); }
-            else setMsg(`Gorilla kiểm tra ${names[i]} nhưng không có gì.`);
-          }));
+      // Xoay chìa khóa
+      keys.forEach(k => {
+        if (!k.collected) {
+          k.mesh.rotation.y += 0.035;
+          k.mesh.position.y = 1.2 + Math.sin(t * 3) * 0.18;
         }
-        playArea.appendChild(makeObj('🧰', 'Rương báu', 1.2, () => {
-          if (selectedItem === 'key') {
-            removeItem('key');
-            winLevel(`Gorilla đã mở tung Rương 3D màn ${lvl}!`);
-          } else {
-            setMsg('Rương đang khóa! Hãy tìm và chọn Chìa khóa.');
+      });
+
+      if (playing) {
+        camera.rotation.y = yaw;
+        camera.rotation.x = pitch;
+
+        const speed = 0.14;
+        const fwd = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw));
+        const right = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw));
+        let dx = 0, dz = 0;
+        if (moveState.fwd) { dx += fwd.x * speed; dz += fwd.z * speed; }
+        if (moveState.back) { dx -= fwd.x * speed; dz -= fwd.z * speed; }
+        if (moveState.right) { dx += right.x * speed; dz += right.z * speed; }
+        if (moveState.left) { dx -= right.x * speed; dz -= right.z * speed; }
+
+        if (canMove(camera.position.x + dx, camera.position.z)) camera.position.x += dx;
+        if (canMove(camera.position.x, camera.position.z + dz)) camera.position.z += dz;
+
+        // Nhặt chìa khóa & đo khoảng cách mục tiêu gần nhất
+        let minDist = Infinity;
+        keys.forEach(k => {
+          if (k.collected) return;
+          const d = Math.hypot(camera.position.x - k.pos.x, camera.position.z - k.pos.z);
+          if (d < minDist) minDist = d;
+          if (d < 2.1) {
+            k.collected = true;
+            scene.remove(k.mesh);
+            collectedCount++;
+            keyVal.textContent = `${collectedCount} / 3`;
+            playBeep(880, 0.25, 0.1, 'triangle');
+            statusMsg.textContent = collectedCount < 3
+              ? `Đã nhặt chìa khóa ${collectedCount}/3! Tiếp tục tìm trong sương mù...`
+              : 'ĐÃ ĐỦ 3 CHÌA KHÓA! Hãy chạy tới Cánh Cổng Đỏ cuối đường!';
           }
-        }));
-      }
-      else if (type === 1) {
-        stageSub.textContent = `Màn ${lvl} / 100 • Đèn Liên Hoàn`;
-        storyText.textContent = 'Chạm 1 đèn, Gorilla sẽ chạy lại bật/tắt nó cùng các đèn kề cạnh. Bật SÁNG tất cả!';
-        const n = lvl < 25 ? 3 : (lvl < 65 ? 4 : 5);
-        const lights = Array.from({ length: n }, (_, i) => i % 2 === 0);
-        currentHint = 'Bấm lần lượt các đèn đang tối để cả dãy chuyển sang màu xanh lá!';
-
-        function draw() {
-          playArea.innerHTML = '';
-          lights.forEach((on, i) => {
-            const b = document.createElement('button');
-            b.className = 'pad-btn' + (on ? ' on' : '');
-            b.textContent = on ? '💡' : '🌑';
-            b.onclick = () => {
-              triggerGorillaInteract(-1.2 + i * 0.65, false);
-              lights[i] = !lights[i];
-              if (i > 0) lights[i - 1] = !lights[i - 1];
-              if (i < n - 1) lights[i + 1] = !lights[i + 1];
-              draw();
-              if (lights.every(Boolean)) setTimeout(() => winLevel('Tất cả đèn đã bật sáng!'), 180);
-            };
-            playArea.appendChild(b);
-          });
-        }
-        draw();
-      }
-      else if (type === 2) {
-        stageSub.textContent = `Màn ${lvl} / 100 • Quy Luật Số`;
-        const a = 2 + Math.floor(seededRandom(lvl) * 8);
-        const d = 2 + Math.floor(lvl / 10);
-        const seq = [a, a + d, a + 2 * d, a + 3 * d];
-        const ans = a + 4 * d;
-        storyText.textContent = `Giải quy luật dãy số để Gorilla mở Rương: ${seq.join(' — ')} — ?`;
-        currentHint = `Mỗi số cộng thêm ${d}. Đáp án là ${ans}.`;
-        playArea.innerHTML = `<div class="code-box"><input type="number" id="ansInp" placeholder="Nhập số..." inputmode="numeric"/><button id="subBtn">MỞ</button></div>`;
-        document.getElementById('subBtn').onclick = () => {
-          triggerGorillaInteract(1.2, false);
-          if (Number(document.getElementById('ansInp').value) === ans) winLevel(`Chính xác! Đáp án là ${ans}.`);
-          else setMsg('Sai rồi! Gorilla lắc đầu, bạn thử lại nhé.');
-        };
-      }
-      else if (type === 3) {
-        stageSub.textContent = `Màn ${lvl} / 100 • Trí Nhớ Màu`;
-        const icons = ['🔴', '🟡', '🟢', '🔵'];
-        const len = Math.min(6, 3 + Math.floor(lvl / 25));
-        const pattern = Array.from({ length: len }, (_, i) => Math.floor(seededRandom(lvl + i * 7) * 4));
-        let step = 0, busy = false;
-        currentHint = `Thứ tự: ${pattern.map(i => icons[i]).join(' ')}`;
-        storyText.textContent = 'Bấm "Xem tín hiệu" rồi chạm đúng thứ tự màu để Gorilla gõ nhịp!';
-
-        const btns = icons.map((ic, i) => {
-          const b = document.createElement('button');
-          b.className = 'pad-btn';
-          b.textContent = ic;
-          b.onclick = () => {
-            if (busy) return;
-            triggerGorillaInteract(-1.0 + i * 0.7, false);
-            if (i === pattern[step]) {
-              step++;
-              setMsg(`Đúng ${step}/${len}!`);
-              if (step === len) winLevel('Trí nhớ quá đỉnh!');
-            } else {
-              step = 0;
-              setMsg('Nhầm thứ tự rồi! Bấm lại từ đầu nhé.');
-            }
-          };
-          playArea.appendChild(b);
-          return b;
         });
 
-        const replay = document.createElement('button');
-        replay.className = 'btn gold';
-        replay.textContent = '▶ Xem tín hiệu';
-        replay.onclick = async () => {
-          if (busy) return;
-          busy = true; step = 0;
-          for (const p of pattern) {
-            btns[p].classList.add('flash');
-            await new Promise(r => setTimeout(r, 400));
-            btns[p].classList.remove('flash');
-            await new Promise(r => setTimeout(r, 170));
+        const gateDist = Math.hypot(camera.position.x - 0, camera.position.z - (-28));
+        if (collectedCount >= 3) {
+          distVal.textContent = `${gateDist.toFixed(1)} m (Cổng)`;
+          if (gateDist < 3.4) {
+            playing = false;
+            const secs = ((Date.now() - startTime) / 1000).toFixed(1);
+            const best = Number(localStorage.getItem('silent_mist_best')) || 9999;
+            if (secs < best) localStorage.setItem('silent_mist_best', secs);
+            playBeep(523, 0.2); setTimeout(() => playBeep(659, 0.3), 180);
+            ovTitle.textContent = 'ĐÃ THOÁT KHỎI THỊ TRẤN!';
+            ovDesc.innerHTML = `Thời gian hoàn thành: <strong>${secs} giây</strong><br/>Kỷ lục tốt nhất: <strong>${Math.min(best, secs)} giây</strong>`;
+            startBtn.textContent = 'CHƠI LẠI';
+            overlay.classList.remove('hidden');
           }
-          busy = false;
-          setMsg('Đến lượt bạn!');
-        };
-        playArea.appendChild(replay);
-      }
-      else if (type === 4) {
-        stageSub.textContent = `Màn ${lvl} / 100 • Toán Biểu Tượng`;
-        const x = 2 + Math.floor(seededRandom(lvl) * 7);
-        const y = 3 + Math.floor(seededRandom(lvl + 3) * 8);
-        const ans = x + y * 2;
-        storyText.textContent = `🍎 + 🍎 = ${x * 2} | 🍎 + 🍌 = ${x + y} | 🍎 + (🍌 × 2) = ?`;
-        currentHint = `🍎=${x}, 🍌=${y} → Đáp án là ${ans}.`;
-        playArea.innerHTML = `<div class="code-box"><input type="number" id="mathInp" placeholder="Đáp án..." inputmode="numeric"/><button id="mathBtn">GỬI</button></div>`;
-        document.getElementById('mathBtn').onclick = () => {
-          triggerGorillaInteract(1.2, false);
-          if (Number(document.getElementById('mathInp').value) === ans) winLevel(`Chuẩn xác! ${ans}.`);
-          else setMsg('Chưa đúng, tính lại nhé!');
-        };
-      }
-      else {
-        stageSub.textContent = `Màn ${lvl} / 100 • Xoay Cổ Ngữ`;
-        storyText.textContent = 'Chạm mũi tên để Gorilla xoay tất cả cùng chỉ LÊN TRÊN (⬆️)!';
-        const dirs = ['⬆️', '➡️', '⬇️', '⬅️'];
-        const count = lvl < 40 ? 4 : 5;
-        const st = Array.from({ length: count }, (_, i) => 1 + (i % 3));
-        currentHint = 'Chạm liên tục vào mũi tên chưa phải ⬆️ để xoay đúng hướng.';
-
-        function drawDirs() {
-          playArea.innerHTML = '';
-          st.forEach((d, i) => {
-            const b = document.createElement('button');
-            b.className = 'pad-btn' + (d === 0 ? ' on' : '');
-            b.textContent = dirs[d];
-            b.onclick = () => {
-              triggerGorillaInteract(-1.2 + i * 0.65, false);
-              st[i] = (st[i] + 1) % 4;
-              drawDirs();
-              if (st.every(v => v === 0)) setTimeout(() => winLevel('Mọi cổ ngữ đã thẳng hàng!'), 180);
-            };
-            playArea.appendChild(b);
-          });
+        } else {
+          distVal.textContent = isFinite(minDist) ? `${minDist.toFixed(1)} m` : '-- m';
         }
-        drawDirs();
       }
-      setMsg('Chọn phương án bên dưới để Gorilla tương tác 3D!');
+
+      renderer.render(scene, camera);
     }
 
-    function openLevelsModal() {
-      levelGrid.innerHTML = '';
-      for (let i = 1; i <= TOTAL; i++) {
-        const b = document.createElement('button');
-        b.className = 'lvl-btn' + (i === currentLevel ? ' current' : (i < maxUnlocked ? ' done' : ''));
-        b.textContent = i;
-        b.onclick = () => { levelsModal.classList.remove('show'); loadLevel(i); };
-        levelGrid.appendChild(b);
-      }
-      levelsModal.classList.add('show');
-    }
-
-    nextBtn.onclick = () => loadLevel(currentLevel >= TOTAL ? 1 : currentLevel + 1);
-    document.getElementById('hintBtn').onclick = () => setMsg(`Gợi ý: ${currentHint}`);
-    document.getElementById('levelsBtn').onclick = openLevelsModal;
-    document.getElementById('closeLevelsBtn').onclick = () => levelsModal.classList.remove('show');
-
-    loadLevel(currentLevel);
+    spawnKeys();
+    animate();
   </script>
 </body>
 </html>
