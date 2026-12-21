@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Silent Mist VN - 6 Địa Danh Kinh Dị 3D</title>
+  <title>Silent Mist VN - 10 Địa Danh Kinh Dị 3D</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;800;900&display=swap" rel="stylesheet" />
@@ -48,7 +48,7 @@
     }
 
     .hud-box {
-      background: rgba(8, 10, 16, 0.84);
+      background: rgba(8, 10, 16, 0.85);
       border: 1px solid rgba(148, 163, 184, 0.35);
       backdrop-filter: blur(4px);
       border-radius: 10px;
@@ -119,7 +119,6 @@
     }
     .locker-overlay.show { display: block; }
 
-    /* Bóng ma hù thoáng qua (Mini Scare) */
     .mini-scare {
       position: fixed;
       inset: 0;
@@ -128,7 +127,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      background: rgba(127, 29, 29, 0.38);
+      background: rgba(127, 29, 29, 0.42);
       font-size: clamp(6rem, 24vw, 11rem);
       filter: drop-shadow(0 0 25px #000);
     }
@@ -213,7 +212,6 @@
     .act-btn.hide-ready { border-color: #38bdf8; color: #7dd3fc; background: rgba(12, 74, 110, 0.88); }
     .act-btn.run-active { border-color: #4ade80; color: #bbf7d0; }
 
-    /* Jumpscare toàn màn hình */
     .jumpscare {
       position: fixed;
       inset: 0;
@@ -241,40 +239,40 @@
       100% { transform: translate(-8px, -10px) scale(1.16); }
     }
 
-    /* Menu chọn 6 map */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(2, 3, 5, 0.95);
+      background: rgba(2, 3, 5, 0.96);
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       text-align: center;
-      padding: 14px;
+      padding: 18px 12px 28px;
       gap: 10px;
       z-index: 40;
       overflow-y: auto;
     }
     .overlay.hidden { display: none; }
     .overlay h1 {
-      font-size: clamp(1.5rem, 5vw, 2.3rem);
+      font-size: clamp(1.45rem, 5vw, 2.2rem);
       font-weight: 900;
       color: #ef4444;
       text-shadow: 0 0 22px rgba(239, 68, 68, 0.55);
+      margin-top: 6px;
     }
     .overlay p {
-      max-width: 560px;
+      max-width: 600px;
       color: #cbd5e1;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       line-height: 1.45;
     }
     .stage-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 8px;
       width: 100%;
-      max-width: 660px;
+      max-width: 780px;
     }
     .stage-card {
       background: #0f172a;
@@ -283,16 +281,17 @@
       padding: 10px;
       cursor: pointer;
       transition: transform 0.14s ease, border-color 0.14s ease;
+      text-align: left;
     }
     .stage-card:hover { border-color: #ef4444; transform: translateY(-2px); }
-    .stage-card h3 { color: #fbbf24; font-size: 0.82rem; margin-bottom: 3px; }
-    .stage-card span { color: #94a3b8; font-size: 0.68rem; line-height: 1.35; display: block; }
+    .stage-card h3 { color: #fbbf24; font-size: 0.8rem; margin-bottom: 3px; }
+    .stage-card span { color: #94a3b8; font-size: 0.67rem; line-height: 1.35; display: block; }
     .diff-badge {
       display: inline-block;
-      margin-top: 4px;
+      margin-top: 5px;
       padding: 2px 7px;
       border-radius: 99px;
-      font-size: 0.64rem;
+      font-size: 0.62rem;
       font-weight: 800;
       background: rgba(239, 68, 68, 0.22);
       color: #fca5a5;
@@ -304,9 +303,9 @@
       left: 0;
       right: 0;
       text-align: center;
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       color: #94a3b8;
-      background: rgba(2, 3, 5, 0.78);
+      background: rgba(2, 3, 5, 0.8);
       padding: 2px 6px;
       z-index: 9;
       pointer-events: none;
@@ -359,9 +358,9 @@
   <div class="overlay" id="overlay">
     <h1>SILENT MIST VN 3D</h1>
     <p id="ovDesc">
-      Chọn 1 trong <strong>6 địa danh kinh dị Việt Nam</strong> (map cực rộng, độ khó & số lượng ma tăng dần).<br />
-      <em>PC:</em> W A S D đi • Shift chạy • E trốn tủ • F đèn pin • Kéo chuột xoay<br />
-      <em>Điện thoại:</em> Phím góc trái • Vuốt màn hình xoay • Nút CHẠY / TRỐN góc phải
+      <strong>10 địa danh ma ám Việt Nam</strong> — mỗi map có kiến trúc, vật thể 3D, ánh sáng và độ khó riêng!<br />
+      <em>PC:</em> W A S D đi • Shift chạy • E trốn tủ • F đèn pin • Kéo chuột xoay |
+      <em>Mobile:</em> Phím trái • Vuốt xoay • Nút CHẠY/TRỐN phải
     </p>
     <div class="stage-grid" id="stageGrid"></div>
   </div>
@@ -373,17 +372,20 @@
   </footer>
 
   <script>
-    // ============== 6 MAP ĐỊA DANH MA ÁM VIỆT NAM ==============
+    // ============== 10 MAP ĐỊA DANH VIỆT NAM (ĐA DẠNG HÌNH ẢNH 3D) ==============
     const STAGES = [
-      { name: 'Đồi Thông Hai Mộ', loc: 'Đà Lạt', fogColor: 0x101820, fogDensity: 0.042, wallColor: 0x263238, floorColor: 0x132018, keysNeeded: 4, ghostCount: 2, ghostSpeed: 0.095, mapHalf: 55, diff: 'Dễ • 110×110' },
-      { name: 'Biệt Thự Số 4', loc: 'Đà Lạt', fogColor: 0x14141c, fogDensity: 0.048, wallColor: 0x2f2c3a, floorColor: 0x19161f, keysNeeded: 5, ghostCount: 3, ghostSpeed: 0.108, mapHalf: 60, diff: 'Trung bình • 120×120' },
-      { name: 'Thuận Kiều Plaza', loc: 'TP.HCM', fogColor: 0x1b0f12, fogDensity: 0.052, wallColor: 0x452124, floorColor: 0x1e1315, keysNeeded: 6, ghostCount: 4, ghostSpeed: 0.118, mapHalf: 65, diff: 'Khó • 130×130' },
-      { name: 'Hỏa Lò Cổ', loc: 'Hà Nội', fogColor: 0x0f1014, fogDensity: 0.058, wallColor: 0x2a2c32, floorColor: 0x141518, keysNeeded: 7, ghostCount: 5, ghostSpeed: 0.128, mapHalf: 70, diff: 'Rất khó • 140×140' },
-      { name: 'Bệnh Viện Cũ', loc: 'Đà Nẵng', fogColor: 0x0b1814, fogDensity: 0.062, wallColor: 0x1b332b, floorColor: 0x0d1a16, keysNeeded: 8, ghostCount: 6, ghostSpeed: 0.136, mapHalf: 75, diff: 'Ác mộng • 150×150' },
-      { name: 'Bình Hưng Hòa', loc: 'TP.HCM', fogColor: 0x18090c, fogDensity: 0.066, wallColor: 0x3b181c, floorColor: 0x140a0c, keysNeeded: 9, ghostCount: 7, ghostSpeed: 0.145, mapHalf: 80, diff: 'Cực đại • 160×160' }
+      { name: 'Đồi Thông Hai Mộ', loc: 'Đà Lạt', propType: 'forest', fogColor: 0x0f1a20, fogDensity: 0.042, ambColor: 0x4b6b78, wallColor: 0x263238, floorColor: 0x122218, keysNeeded: 4, ghostCount: 2, ghostSpeed: 0.095, mapHalf: 55, diff: 'Dễ • 110×110' },
+      { name: 'Biệt Thự Số 4', loc: 'Đà Lạt', propType: 'mansion', fogColor: 0x171422, fogDensity: 0.046, ambColor: 0x62577a, wallColor: 0x3b354a, floorColor: 0x1a1724, keysNeeded: 5, ghostCount: 3, ghostSpeed: 0.106, mapHalf: 60, diff: 'Vừa • 120×120' },
+      { name: 'Thuận Kiều Plaza', loc: 'TP.HCM', propType: 'plaza', fogColor: 0x1f0f13, fogDensity: 0.050, ambColor: 0x7d454c, wallColor: 0x5c262a, floorColor: 0x1c1416, keysNeeded: 6, ghostCount: 4, ghostSpeed: 0.115, mapHalf: 65, diff: 'Khó • 130×130' },
+      { name: 'Hỏa Lò Cổ', loc: 'Hà Nội', propType: 'prison', fogColor: 0x0e1014, fogDensity: 0.055, ambColor: 0x4c525e, wallColor: 0x2b2f38, floorColor: 0x14161b, keysNeeded: 7, ghostCount: 5, ghostSpeed: 0.125, mapHalf: 70, diff: 'Rất khó • 140×140' },
+      { name: 'Bệnh Viện Cũ', loc: 'Đà Nẵng', propType: 'hospital', fogColor: 0x0a1c17, fogDensity: 0.058, ambColor: 0x3e6b5c, wallColor: 0x1e3a32, floorColor: 0x0d1c18, keysNeeded: 8, ghostCount: 6, ghostSpeed: 0.132, mapHalf: 75, diff: 'Ác mộng • 150×150' },
+      { name: 'Bình Hưng Hòa', loc: 'TP.HCM', propType: 'cemetery', fogColor: 0x160a0e, fogDensity: 0.060, ambColor: 0x6b3c46, wallColor: 0x3a2026, floorColor: 0x140d10, keysNeeded: 9, ghostCount: 7, ghostSpeed: 0.140, mapHalf: 80, diff: 'Kinh hoàng • 160×160' },
+      { name: 'Làng Cổ Đường Lâm', loc: 'Hà Nội', propType: 'village', fogColor: 0x1a150e, fogDensity: 0.056, ambColor: 0x735c3e, wallColor: 0x4a3a26, floorColor: 0x1f1911, keysNeeded: 9, ghostCount: 7, ghostSpeed: 0.142, mapHalf: 80, diff: 'Hiểm nguy • 160×160' },
+      { name: 'Chợ Ma Âm Phủ', loc: 'Sài Gòn', propType: 'market', fogColor: 0x1d0909, fogDensity: 0.062, ambColor: 0x803535, wallColor: 0x471b1b, floorColor: 0x1a0c0c, keysNeeded: 10, ghostCount: 8, ghostSpeed: 0.148, mapHalf: 85, diff: 'Địa ngục • 170×170' },
+      { name: 'Đèo Hải Vân', loc: 'Huế - ĐN', propType: 'pass', fogColor: 0x0d131c, fogDensity: 0.060, ambColor: 0x4a5e78, wallColor: 0x2c3747, floorColor: 0x161c24, keysNeeded: 11, ghostCount: 9, ghostSpeed: 0.155, mapHalf: 90, diff: 'Tử thần • 180×180' },
+      { name: 'Côn Đảo - Chuồng Cọp', loc: 'BR-VT', propType: 'island', fogColor: 0x110709, fogDensity: 0.065, ambColor: 0x692a32, wallColor: 0x33161b, floorColor: 0x140b0c, keysNeeded: 12, ghostCount: 10, ghostSpeed: 0.162, mapHalf: 100, diff: 'CỰC ĐẠI • 200×200' }
     ];
 
-    // Dựng menu 6 map
     const stageGrid = document.getElementById('stageGrid');
     STAGES.forEach((s, i) => {
       const card = document.createElement('div');
@@ -396,7 +398,7 @@
     // ============== THREE.JS SETUP ==============
     const canvas = document.getElementById('gameCanvas');
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.1, 140);
+    const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.1, 150);
     camera.rotation.order = 'YXZ';
     scene.add(camera);
 
@@ -404,9 +406,10 @@
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
 
-    scene.add(new THREE.AmbientLight(0x475569, 0.25));
+    const ambient = new THREE.AmbientLight(0x475569, 0.28);
+    scene.add(ambient);
 
-    const flashlight = new THREE.SpotLight(0xfff3c4, 5.0, 36, Math.PI / 5, 0.5, 1.0);
+    const flashlight = new THREE.SpotLight(0xfff3c4, 5.2, 38, Math.PI / 5, 0.48, 1.0);
     flashlight.position.set(0.25, -0.2, 0);
     camera.add(flashlight);
     camera.add(flashlight.target);
@@ -451,7 +454,93 @@
       }
     }
 
-    // ============== BUILD MAP CỰC RỘNG ==============
+    // ============== BUILD VẬT THỂ ĐẶC TRƯNG THEO TỪNG MAP ==============
+    function addBoxCollider(x, z, w, d) {
+      colliders.push({ x, z, hw: w / 2 + 0.7, hd: d / 2 + 0.7 });
+    }
+
+    function spawnLandmarkProp(type, x, z, wallColor) {
+      if (type === 'forest') {
+        // Cây thông 3D
+        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.5, 4.5, 7), new THREE.MeshStandardMaterial({ color: 0x3b2618 }));
+        trunk.position.set(x, 2.25, z);
+        const leaf1 = new THREE.Mesh(new THREE.ConeGeometry(2.6, 5.2, 8), new THREE.MeshStandardMaterial({ color: 0x163829 }));
+        leaf1.position.set(x, 6.2, z);
+        const leaf2 = new THREE.Mesh(new THREE.ConeGeometry(1.9, 4.2, 8), new THREE.MeshStandardMaterial({ color: 0x1d4a36 }));
+        leaf2.position.set(x, 8.8, z);
+        mapGroup.add(trunk, leaf1, leaf2);
+        addBoxCollider(x, z, 1.2, 1.2);
+      } else if (type === 'mansion') {
+        // Cột & vách biệt thự cổ
+        const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.85, 8, 10), new THREE.MeshStandardMaterial({ color: wallColor }));
+        pillar.position.set(x, 4, z);
+        const wall = new THREE.Mesh(new THREE.BoxGeometry(6, 5.5, 1.2), new THREE.MeshStandardMaterial({ color: 0x2b2638 }));
+        wall.position.set(x + 3, 2.75, z);
+        mapGroup.add(pillar, wall);
+        addBoxCollider(x + 2, z, 7.5, 1.6);
+      } else if (type === 'plaza') {
+        // Khối tháp / trụ bãi xe cao tầng
+        const tower = new THREE.Mesh(new THREE.BoxGeometry(5.5, 16, 5.5), new THREE.MeshStandardMaterial({ color: wallColor }));
+        tower.position.set(x, 8, z);
+        mapGroup.add(tower);
+        addBoxCollider(x, z, 5.5, 5.5);
+      } else if (type === 'prison' || type === 'island') {
+        // Buồng giam & song sắt
+        const wall = new THREE.Mesh(new THREE.BoxGeometry(8, 6.2, 1.4), new THREE.MeshStandardMaterial({ color: wallColor }));
+        wall.position.set(x, 3.1, z);
+        mapGroup.add(wall);
+        const barMat = new THREE.MeshStandardMaterial({ color: 0x52525b, metalness: 0.8, roughness: 0.3 });
+        for (let b = -2; b <= 2; b += 1.2) {
+          const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 5.8, 6), barMat);
+          bar.position.set(x + b, 2.9, z + 3.2);
+          mapGroup.add(bar);
+        }
+        addBoxCollider(x, z, 8, 1.4);
+      } else if (type === 'hospital') {
+        // Vách phòng bệnh & giường bệnh 3D
+        const wall = new THREE.Mesh(new THREE.BoxGeometry(7, 5.2, 1.1), new THREE.MeshStandardMaterial({ color: wallColor }));
+        wall.position.set(x, 2.6, z);
+        const bed = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.9, 1.3), new THREE.MeshStandardMaterial({ color: 0x94a3b8 }));
+        bed.position.set(x, 0.45, z + 2.8);
+        mapGroup.add(wall, bed);
+        addBoxCollider(x, z, 7, 1.1);
+        addBoxCollider(x, z + 2.8, 2.4, 1.3);
+      } else if (type === 'cemetery') {
+        // Bia mộ & lăng nhỏ
+        const base = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.8, 4.2), new THREE.MeshStandardMaterial({ color: 0x4b5563 }));
+        base.position.set(x, 0.4, z);
+        const stone = new THREE.Mesh(new THREE.BoxGeometry(1.6, 2.6, 0.45), new THREE.MeshStandardMaterial({ color: 0x6b7280 }));
+        stone.position.set(x, 2.0, z - 1.5);
+        mapGroup.add(base, stone);
+        addBoxCollider(x, z, 2.8, 4.2);
+      } else if (type === 'village') {
+        // Nhà cổ mái ngói rêu phong
+        const body = new THREE.Mesh(new THREE.BoxGeometry(6.5, 4.2, 5.5), new THREE.MeshStandardMaterial({ color: 0x5c4632 }));
+        body.position.set(x, 2.1, z);
+        const roof = new THREE.Mesh(new THREE.ConeGeometry(5.6, 3.2, 4), new THREE.MeshStandardMaterial({ color: 0x7c2d12 }));
+        roof.position.set(x, 5.7, z);
+        roof.rotation.y = Math.PI / 4;
+        mapGroup.add(body, roof);
+        addBoxCollider(x, z, 6.5, 5.5);
+      } else if (type === 'market') {
+        // Sạp chợ + Đèn lồng đỏ ma quái
+        const stall = new THREE.Mesh(new THREE.BoxGeometry(5.5, 3.6, 3.2), new THREE.MeshStandardMaterial({ color: wallColor }));
+        stall.position.set(x, 1.8, z);
+        const lantern = new THREE.Mesh(new THREE.SphereGeometry(0.45, 10, 10), new THREE.MeshBasicMaterial({ color: 0xef4444 }));
+        lantern.position.set(x, 4.3, z + 1.8);
+        const llight = new THREE.PointLight(0xef4444, 1.4, 9);
+        llight.position.set(x, 4.3, z + 1.8);
+        mapGroup.add(stall, lantern, llight);
+        addBoxCollider(x, z, 5.5, 3.2);
+      } else if (type === 'pass') {
+        // Tảng đá núi & lan can đèo
+        const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(3.2, 0), new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.95 }));
+        rock.position.set(x, 2.2, z);
+        mapGroup.add(rock);
+        addBoxCollider(x, z, 4.6, 4.6);
+      }
+    }
+
     function buildStage(idx) {
       while (mapGroup.children.length > 0) mapGroup.remove(mapGroup.children[0]);
       colliders = [];
@@ -462,39 +551,29 @@
       const cfg = STAGES[idx];
       scene.background = new THREE.Color(cfg.fogColor);
       scene.fog = new THREE.FogExp2(cfg.fogColor, cfg.fogDensity);
+      ambient.color.setHex(cfg.ambColor);
       document.getElementById('mapTitle').textContent = `${cfg.name} (${cfg.loc})`;
       document.getElementById('ghostCountVal').textContent = cfg.ghostCount;
 
-      // Sàn rộng
       const floor = new THREE.Mesh(
-        new THREE.PlaneGeometry(cfg.mapHalf * 2 + 16, cfg.mapHalf * 2 + 16),
+        new THREE.PlaneGeometry(cfg.mapHalf * 2 + 20, cfg.mapHalf * 2 + 20),
         new THREE.MeshStandardMaterial({ color: cfg.floorColor, roughness: 0.96 })
       );
       floor.rotation.x = -Math.PI / 2;
       mapGroup.add(floor);
 
-      const wallMat = new THREE.MeshStandardMaterial({ color: cfg.wallColor, roughness: 0.9 });
-      const addWall = (x, z, w, d, h = 5.8) => {
-        const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wallMat);
-        m.position.set(x, h / 2, z);
-        mapGroup.add(m);
-        colliders.push({ x, z, hw: w / 2 + 0.75, hd: d / 2 + 0.75 });
-      };
-
-      // Mê cung tường / dãy nhà theo kích thước map
+      // Rải vật thể đặc trưng của map
       const step = 22;
       for (let rx = -cfg.mapHalf + 18; rx <= cfg.mapHalf - 18; rx += step) {
         for (let rz = -cfg.mapHalf + 18; rz <= cfg.mapHalf - 18; rz += step) {
-          if (Math.hypot(rx, rz - (cfg.mapHalf - 12)) < 14) continue; // Chừa khu xuất phát
-          if (Math.hypot(rx, rz - (-cfg.mapHalf + 12)) < 14) continue; // Chừa khu cổng
-          addWall(rx - 4, rz, 7, 1.5);
-          addWall(rx + 4, rz, 7, 1.5);
-          addWall(rx - 7, rz + 5, 1.5, 8);
+          if (Math.hypot(rx, rz - (cfg.mapHalf - 12)) < 15) continue;
+          if (Math.hypot(rx, rz - (-cfg.mapHalf + 12)) < 15) continue;
+          spawnLandmarkProp(cfg.propType, rx, rz, cfg.wallColor);
         }
       }
 
-      // 8 Tủ sắt xanh lẩn trốn rải khắp map
-      const lockerMat = new THREE.MeshStandardMaterial({ color: 0x0369a1, roughness: 0.45, metalness: 0.4 });
+      // 8 Tủ sắt xanh ẩn nấp
+      const lockerMat = new THREE.MeshStandardMaterial({ color: 0x0369a1, roughness: 0.45, metalness: 0.45 });
       for (let i = 0; i < 8; i++) {
         const ang = (i / 8) * Math.PI * 2;
         const r = cfg.mapHalf * 0.52;
@@ -506,15 +585,15 @@
         lockers.push({ x: lx, z: lz });
       }
 
-      // Chìa khóa phát sáng rải đều xa nhau trên map rộng
+      // Chìa khóa phát sáng
       for (let i = 0; i < cfg.keysNeeded; i++) {
-        const ang = (i / cfg.keysNeeded) * Math.PI * 2 + 0.3;
-        const r = cfg.mapHalf * (0.45 + (i % 2) * 0.28);
+        const ang = (i / cfg.keysNeeded) * Math.PI * 2 + 0.35;
+        const r = cfg.mapHalf * (0.42 + (i % 2) * 0.30);
         const kx = Math.cos(ang) * r;
         const kz = Math.sin(ang) * r;
         const g = new THREE.Group();
         const orb = new THREE.Mesh(
-          new THREE.OctahedronGeometry(0.5),
+          new THREE.OctahedronGeometry(0.52),
           new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xf59e0b, emissiveIntensity: 1.9 })
         );
         const l = new THREE.PointLight(0xfbbf24, 1.9, 12);
@@ -528,18 +607,18 @@
       gatePos = { x: 0, z: -cfg.mapHalf + 6 };
       const gg = new THREE.Group();
       const frame = new THREE.Mesh(
-        new THREE.BoxGeometry(6.4, 4.8, 0.9),
-        new THREE.MeshStandardMaterial({ color: 0x7f1d1d, emissive: 0x991b1b, emissiveIntensity: 0.9 })
+        new THREE.BoxGeometry(6.6, 5.0, 0.9),
+        new THREE.MeshStandardMaterial({ color: 0x7f1d1d, emissive: 0x991b1b, emissiveIntensity: 0.95 })
       );
-      frame.position.y = 2.4;
+      frame.position.y = 2.5;
       gg.add(frame);
-      const gl = new THREE.PointLight(0xef4444, 3.0, 22);
+      const gl = new THREE.PointLight(0xef4444, 3.2, 24);
       gl.position.set(0, 2.7, 1.8);
       gg.add(gl);
       gg.position.set(gatePos.x, 0, gatePos.z);
       mapGroup.add(gg);
 
-      // Tạo nhiều con ma tuần tra & săn đuổi
+      // Tạo Ma tuần tra & săn đuổi
       const faces = ['👹', '👻', '💀'];
       for (let i = 0; i < cfg.ghostCount; i++) {
         const ang = (i / cfg.ghostCount) * Math.PI * 2;
@@ -548,17 +627,17 @@
         const gz = Math.sin(ang) * r;
         const g = new THREE.Group();
         const body = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.45, 0.8, 2.8, 10),
-          new THREE.MeshStandardMaterial({ color: 0x050507, emissive: 0x450a0a, emissiveIntensity: 0.85 })
+          new THREE.CylinderGeometry(0.45, 0.82, 2.9, 10),
+          new THREE.MeshStandardMaterial({ color: 0x050507, emissive: 0x450a0a, emissiveIntensity: 0.9 })
         );
-        body.position.y = 1.4;
+        body.position.y = 1.45;
         g.add(body);
         const eyeGeo = new THREE.SphereGeometry(0.09, 8, 8);
         const eyeMat = new THREE.MeshBasicMaterial({ color: 0xff0000 });
-        const el = new THREE.Mesh(eyeGeo, eyeMat); el.position.set(-0.2, 2.25, 0.44);
-        const er = new THREE.Mesh(eyeGeo, eyeMat); er.position.set(0.2, 2.25, 0.44);
+        const el = new THREE.Mesh(eyeGeo, eyeMat); el.position.set(-0.2, 2.3, 0.44);
+        const er = new THREE.Mesh(eyeGeo, eyeMat); er.position.set(0.2, 2.3, 0.44);
         g.add(el, er);
-        const glight = new THREE.PointLight(0xff0000, 1.5, 9);
+        const glight = new THREE.PointLight(0xff0000, 1.6, 10);
         glight.position.y = 2.0;
         g.add(glight);
         g.position.set(gx, 0, gz);
@@ -615,7 +694,7 @@
 
     function triggerMiniScare() {
       const now = Date.now();
-      if (now - lastScareTime < 7000) return;
+      if (now - lastScareTime < 6500) return;
       lastScareTime = now;
       miniScare.textContent = ['👻', '👹', '💀'][Math.floor(Math.random() * 3)];
       miniScare.classList.add('show');
@@ -634,7 +713,7 @@
       playScareSound(true);
       setTimeout(() => {
         jumpscare.classList.remove('show');
-        ovDesc.innerHTML = `<strong style="color:#f87171;">Bạn đã bị bắt tại ${STAGES[stageIdx].name}!</strong><br/>Hãy chọn lại map để thử sức.`;
+        ovDesc.innerHTML = `<strong style="color:#f87171;">Bạn đã bị bắt tại ${STAGES[stageIdx].name}!</strong><br/>Chọn lại địa danh để thử sức.`;
         overlay.classList.remove('hidden');
       }, 1450);
     }
@@ -667,7 +746,6 @@
       return true;
     }
 
-    // Điều khiển
     lightBtn.onclick = () => {
       lightOn = !lightOn;
       flashlight.visible = lightOn;
@@ -728,7 +806,6 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
 
-    // ============== GAME LOOP ==============
     let t = 0;
     function animate() {
       requestAnimationFrame(animate);
@@ -751,9 +828,9 @@
 
         if (!isHiding) {
           const isRunning = moveState.run && stamina > 5 && (moveState.fwd || moveState.back || moveState.left || moveState.right);
-          const speed = isRunning ? 0.24 : 0.14;
-          if (isRunning) stamina = Math.max(0, stamina - 0.6);
-          else stamina = Math.min(100, stamina + 0.3);
+          const speed = isRunning ? 0.25 : 0.14;
+          if (isRunning) stamina = Math.max(0, stamina - 0.55);
+          else stamina = Math.min(100, stamina + 0.32);
           staminaFill.style.width = `${stamina}%`;
 
           const fwd = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw));
@@ -768,10 +845,9 @@
           if (canMove(camera.position.x, camera.position.z + dz)) camera.position.z += dz;
         }
 
-        // Nhặt chìa khóa
         keys.forEach(k => {
           if (k.collected) return;
-          if (Math.hypot(camera.position.x - k.x, camera.position.z - k.z) < 2.3) {
+          if (Math.hypot(camera.position.x - k.x, camera.position.z - k.z) < 2.4) {
             k.collected = true;
             mapGroup.remove(k.mesh);
             collectedCount++;
@@ -783,31 +859,28 @@
           }
         });
 
-        // Kiểm tra cổng thoát hiểm
         const gd = Math.hypot(camera.position.x - gatePos.x, camera.position.z - gatePos.z);
         distVal.textContent = `${gd.toFixed(0)}m`;
-        if (collectedCount >= cfg.keysNeeded && gd < 4.2) {
+        if (collectedCount >= cfg.keysNeeded && gd < 4.5) {
           playing = false;
           playTone(523, 0.2); setTimeout(() => playTone(659, 0.3), 180);
-          ovDesc.innerHTML = `<strong style="color:#4ade80;">Bạn đã sống sót thoát khỏi ${cfg.name}!</strong><br/>Chọn địa danh tiếp theo để tăng độ khó.`;
+          ovDesc.innerHTML = `<strong style="color:#4ade80;">Bạn đã sống sót thoát khỏi ${cfg.name}!</strong><br/>Chọn địa danh tiếp theo để thử thách khó hơn.`;
           overlay.classList.remove('hidden');
         }
 
-        // AI Ma săn đuổi & Hù dọa
         let minGhostDist = Infinity;
         for (const g of ghosts) {
           const d = Math.hypot(camera.position.x - g.x, camera.position.z - g.z);
           if (d < minGhostDist) minGhostDist = d;
 
-          const chaseRange = lightOn ? 28 : 16;
+          const chaseRange = lightOn ? 30 : 17;
           if (!isHiding && d < chaseRange) {
             const ang = Math.atan2(camera.position.x - g.x, camera.position.z - g.z);
             g.x += Math.sin(ang) * g.speed * 1.15;
             g.z += Math.cos(ang) * g.speed * 1.15;
             g.mesh.rotation.y = ang;
-            if (d < 9.5 && Math.random() > 0.992) triggerMiniScare();
+            if (d < 10.5 && Math.random() > 0.991) triggerMiniScare();
           } else {
-            // Tuần tra ngẫu nhiên
             if (Math.random() > 0.985) g.angle += (Math.random() - 0.5) * 2.2;
             const nx = g.x + Math.sin(g.angle) * g.speed * 0.7;
             const nz = g.z + Math.cos(g.angle) * g.speed * 0.7;
@@ -828,7 +901,7 @@
         }
 
         ghostDist.textContent = isFinite(minGhostDist) ? `${minGhostDist.toFixed(0)}m` : '--m';
-        const danger = Math.max(0, Math.min(0.68, (18 - minGhostDist) / 22));
+        const danger = Math.max(0, Math.min(0.7, (19 - minGhostDist) / 22));
         vignette.style.background = `radial-gradient(circle, transparent 42%, rgba(185, 28, 28, ${danger}) 100%)`;
       }
 
