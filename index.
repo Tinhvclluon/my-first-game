@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Quyết Chiến Hoàng Kim | Slot Giải Trí Tiền Ảo</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Orbitron:wght@600;800&family=Inter:wght@400;600;700;800&display=swap');
+
+    :root {
+      --bg-deep: #0b0618;
+      --bg-panel: rgba(24, 14, 46, 0.88);
+      --gold: #ffd700;
+      --gold-dark: #b8860b;
+      --gold-light: #fff3a1;
+      --purple-neon: #b026ff;
+      --cyan-neon: #00f5ff;
+      --crimson: #ff2a5f;
+      --emerald: #00e676;
+      --text-main: #fdf6e3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(176, 38, 255, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(255, 215, 0, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(0, 245, 255, 0.12) 0%, transparent 50%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px;
+      overflow-x: hidden;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      padding: 8px 12px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(48, 20, 82, 0.85), rgba(20, 10, 38, 0.92));
+      border: 1.5px solid rgba(255, 215, 0, 0.45);
+      box-shadow: 0 0 24px rgba(176, 38, 255, 0.25), inset 0 0 16px rgba(255, 215, 0, 0.1);
+      position: relative;
+    }
+
+    .game-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.35rem, 4.5vw, 2.2rem);
+      font-weight: 900;
+      letter-spacing: 2px;
+      background: linear-gradient(to bottom, #fff9cc, #ffd700 45%, #b8860b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(255, 215, 0, 0.55));
+    }
+
+    .game-subtitle {
+      font-size: 0.78rem;
+      color: #e0b3ff;
+      letter-spacing: 1px;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    /* Top utility bar */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .balance-card {
+      flex: 1 1 220px;
+      background: var(--bg-panel);
+      border: 1.5px solid rgba(255, 215, 0, 0.5);
+      border-radius: 14px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 0 16px rgba(255, 215, 0, 0.14);
+    }
+
+    .balance-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #d8c2ff;
+    }
+
+    .balance-value {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1rem, 3.2vw, 1.3rem);
+      font-weight: 800;
+      color: var(--gold);
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.45);
+    }
+
+    .btn-pill {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--emerald);
+      background: rgba(0, 230, 118, 0.15);
+      color: #b9ffda;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-pill:hover {
+      background: rgba(0, 230, 118, 0.3);
+      transform: translateY(-1px);
+      box-shadow: 0 0 12px rgba(0, 230, 118, 0.4);
+    }
+
+    .btn-pill.info {
+      border-color: var(--cyan-neon);
+      background: rgba(0, 245, 255, 0.12);
+      color: #bdfbff;
+    }
+
+    .btn-pill.info:hover {
+      background: rgba(0, 245, 255, 0.25);
+      box-shadow: 0 0 12px rgba(0, 245, 255, 0.35);
+    }
+
+    .util-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Multiplier bar (PG Style) */
+    .multiplier-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(18, 10, 36, 0.85);
+      border: 1px solid rgba(176, 38, 255, 0.45);
+      flex-wrap: wrap;
+    }
+
+    .mult-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #d8c2ff;
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .mult-step {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #8c7aa9;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.2s ease;
+    }
+
+    .mult-step.active {
+      background: linear-gradient(135deg, #ffd700, #ff8c00);
+      color: #160a00;
+      border-color: #fff3a1;
+      transform: scale(1.12);
+      box-shadow: 0 0 16px rgba(255, 215, 0, 0.7);
+    }
+
+    .free-spin-banner {
+      display: none;
+      text-align: center;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, rgba(255, 42, 95, 0.25), rgba(255, 215, 0, 0.35), rgba(255, 42, 95, 0.25));
+      border: 1.5px solid var(--gold);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #fff9cc;
+      animation: pulseGlow 1.2s infinite alternate;
+    }
+
+    .free-spin-banner.show {
+      display: block;
+    }
+
+    @keyframes pulseGlow {
+      from { box-shadow: 0 0 8px rgba(255, 215, 0, 0.4); }
+      to { box-shadow: 0 0 22px rgba(255, 215, 0, 0.85); }
+    }
+
+    /* Slot Frame & Grid (5x4) */
+    .slot-frame {
+      position: relative;
+      border-radius: 20px;
+      padding: 10px;
+      background: linear-gradient(145deg, #ffd700, #7a1fff 50%, #b8860b);
+      box-shadow: 0 0 32px rgba(176, 38, 255, 0.35), 0 0 18px rgba(255, 215, 0, 0.25);
+    }
+
+    .slot-inner {
+      background: #120824;
+      border-radius: 14px;
+      padding: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reel-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .cell {
+      aspect-ratio: 1 / 0.92;
+      background: radial-gradient(circle at center, #2a174f 0%, #160a2d 100%);
+      border: 1.5px solid rgba(255, 215, 0, 0.25);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .cell.spinning {
+      animation: reelBlur 0.14s linear infinite;
+    }
+
+    @keyframes reelBlur {
+      0% { transform: translateY(-4px); opacity: 0.7; }
+      50% { transform: translateY(4px); opacity: 0.95; }
+      100% { transform: translateY(-4px); opacity: 0.7; }
+    }
+
+    .cell.win {
+      border-color: var(--gold);
+      background: radial-gradient(circle at center, rgba(255, 215, 0, 0.38) 0%, rgba(176, 38, 255, 0.35) 100%);
+      box-shadow: 0 0 18px rgba(255, 215, 0, 0.85), inset 0 0 12px rgba(255, 255, 255, 0.5);
+      animation: winPop 0.45s ease-in-out infinite alternate;
+      z-index: 2;
+    }
+
+    .cell.wild-cell {
+      border-color: #ffd700;
+      background: radial-gradient(circle at center, #5c3d00 0%, #241200 100%);
+    }
+
+    .cell.scatter-cell {
+      border-color: #00f5ff;
+      background: radial-gradient(circle at center, #004e66 0%, #101538 100%);
+    }
+
+    @keyframes winPop {
+      from { transform: scale(1); }
+      to { transform: scale(1.06); }
+    }
+
+    .cell.tumble-in {
+      animation: dropIn 0.28s cubic-bezier(0.2, 0.8, 0.2, 1.15);
+    }
+
+    @keyframes dropIn {
+      from { transform: translateY(-30px) scale(0.85); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .sym-icon {
+      font-size: clamp(1.35rem, 4.4vw, 2.25rem);
+      line-height: 1;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+    }
+
+    .sym-text {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(0.55rem, 1.7vw, 0.72rem);
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+      color: #f8e8b0;
+    }
+
+    .sym-badge {
+      position: absolute;
+      bottom: 2px;
+      right: 3px;
+      font-size: 0.55rem;
+      font-weight: 800;
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: rgba(0, 0, 0, 0.65);
+      color: var(--gold);
+    }
+
+    /* Status & Win readout */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: var(--bg-panel);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      font-size: 0.86rem;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-msg {
+      color: #e6d6ff;
+      font-weight: 600;
+    }
+
+    .win-readout {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+      color: var(--gold);
+      font-size: 0.95rem;
+    }
+
+    /* Bet controls */
+    .controls-panel {
+      background: var(--bg-panel);
+      border: 1.5px solid rgba(176, 38, 255, 0.45);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bet-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+    }
+
+    .chip-btn {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 215, 0, 0.35);
+      background: rgba(255, 215, 0, 0.08);
+      color: #f3e2a9;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .chip-btn.active {
+      background: linear-gradient(135deg, #ffd700, #ff9900);
+      color: #1a0d00;
+      border-color: #fff5b8;
+      box-shadow: 0 0 12px rgba(255, 215, 0, 0.55);
+      transform: scale(1.05);
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .toggle-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 12px 8px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(176, 38, 255, 0.55);
+      background: rgba(176, 38, 255, 0.15);
+      color: #f0d9ff;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .toggle-btn.active {
+      background: rgba(176, 38, 255, 0.45);
+      border-color: #e08bff;
+      box-shadow: 0 0 14px rgba(176, 38, 255, 0.6);
+      color: #fff;
+    }
+
+    .spin-btn {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1rem, 3.2vw, 1.3rem);
+      font-weight: 900;
+      letter-spacing: 2px;
+      padding: 14px 12px;
+      border-radius: 999px;
+      border: 2px solid #fff3a1;
+      background: linear-gradient(180deg, #ffe047 0%, #ffb700 55%, #b86e00 100%);
+      color: #241000;
+      cursor: pointer;
+      box-shadow: 0 6px 22px rgba(255, 183, 0, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.65);
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .spin-btn:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+    }
+
+    .spin-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .spin-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      filter: grayscale(0.3);
+    }
+
+    /* Big Win Overlay & Fireworks Canvas */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    .win-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 3, 20, 0.75);
+      backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .win-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .win-tier {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.2rem, 8vw, 4.2rem);
+      font-weight: 900;
+      background: linear-gradient(to bottom, #ffffff, #ffd700 45%, #ff6a00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 24px rgba(255, 215, 0, 0.85));
+      animation: zoomWin 0.5s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+
+    .win-amount-big {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.6rem, 6vw, 3rem);
+      font-weight: 800;
+      color: #fff3a1;
+      text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+      margin-top: 8px;
+    }
+
+    @keyframes zoomWin {
+      from { transform: scale(0.4); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* History & Modal */
+    .history-panel {
+      background: var(--bg-panel);
+      border: 1px solid rgba(255, 215, 0, 0.25);
+      border-radius: 14px;
+      padding: 10px 14px;
+    }
+
+    .history-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .history-list {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+    }
+
+    .history-tag {
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(255, 215, 0, 0.12);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      color: #ffe899;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 600;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 2, 14, 0.82);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 16px;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 520px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: #180d30;
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 0 32px rgba(255, 215, 0, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 215, 0, 0.25);
+    }
+
+    .modal-title {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      font-size: 1.2rem;
+    }
+
+    .paytable-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .pt-item {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      border-radius: 10px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+    }
+
+    /* Footer thông tin sinh viên bắt buộc */
+    .game-footer {
+      width: 100%;
+      max-width: 780px;
+      margin-top: 8px;
+      padding: 10px 14px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.6px;
+      color: #b8d8ff;
+      background: rgba(16, 16, 36, 0.78);
+      border: 1px solid rgba(0, 245, 255, 0.28);
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(0, 245, 255, 0.14);
+      text-shadow: 0 0 8px rgba(0, 245, 255, 0.45);
+      backdrop-filter: blur(6px);
+    }
+
+    .game-footer strong {
+      font-weight: 800;
+      color: var(--cyan-neon);
+      text-shadow: 0 0 10px rgba(0, 245, 255, 0.75);
+    }
+
+    .disclaimer {
+      text-align: center;
+      font-size: 0.7rem;
+      color: #9e8cb8;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 480px) {
+      .paytable-grid { grid-template-columns: 1fr; }
+      .action-row { grid-template-columns: 1fr 1.4fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fxCanvas"></canvas>
+
+  <div class="app-container">
+    <!-- Tiêu đề -->
+    <header class="header">
+      <h1 class="game-title">⚔️ QUYẾT CHIẾN HOÀNG KIM ⚔️</h1>
+      <div class="game-subtitle">KHO BÁU MIỀN TÂY • TIỀN ẢO GIẢI TRÍ MIỄN PHÍ 100%</div>
+    </header>
+
+    <!-- Thanh số dư & tiện ích -->
+    <div class="top-bar">
+      <div class="balance-card">
+        <div>
+          <div class="balance-label">Số dư xu ảo (Miễn phí)</div>
+          <div class="balance-value" id="balanceEl">10,000,000</div>
+        </div>
+        <button class="btn-pill" id="refillBtn">+ Nạp 5M miễn phí</button>
+      </div>
+      <div class="util-actions">
+        <button class="btn-pill info" id="paytableBtn">📜 Bảng thưởng</button>
+        <button class="btn-pill info" id="soundBtn">🔊 Âm thanh</button>
+      </div>
+    </div>
+
+    <!-- Thanh hệ số nhân dây chuyền -->
+    <div class="multiplier-bar" id="multBar">
+      <span class="mult-title">Hệ số Cascade:</span>
+      <span class="mult-step active" data-mult="1">x1</span>
+      <span class="mult-step" data-mult="2">x2</span>
+      <span class="mult-step" data-mult="3">x3</span>
+      <span class="mult-step" data-mult="5">x5</span>
+      <span class="mult-step" data-mult="10">x10</span>
+    </div>
+
+    <!-- Thông báo Vòng Quay Miễn Phí -->
+    <div class="free-spin-banner" id="freeSpinBanner">
+      ⭐ VÒNG QUAY MIỄN PHÍ: <span id="freeSpinCount">0</span> LƯỢT (HỆ SỐ TĂNG GẤP ĐÔI!) ⭐
+    </div>
+
+    <!-- Khung quay 5x4 -->
+    <div class="slot-frame">
+      <div class="slot-inner">
+        <div class="reel-grid" id="reelGrid"></div>
+      </div>
+    </div>
+
+    <!-- Thanh trạng thái -->
+    <div class="status-bar">
+      <div class="status-msg" id="statusMsg">Chọn mức cược và nhấn QUAY để săn kho báu!</div>
+      <div class="win-readout" id="winReadout">Thắng: 0</div>
+    </div>
+
+    <!-- Bảng điều khiển cược -->
+    <div class="controls-panel">
+      <div class="bet-chips" id="betChips">
+        <button class="chip-btn" data-bet="10000">10K</button>
+        <button class="chip-btn" data-bet="20000">20K</button>
+        <button class="chip-btn active" data-bet="50000">50K</button>
+        <button class="chip-btn" data-bet="100000">100K</button>
+        <button class="chip-btn" data-bet="500000">500K</button>
+        <button class="chip-btn" data-bet="1000000">1M</button>
+        <button class="chip-btn" data-bet="allin">ALL-IN</button>
+      </div>
+      <div class="action-row">
+        <button class="toggle-btn" id="turboBtn">⚡ Turbo: Tắt</button>
+        <button class="spin-btn" id="spinBtn">QUAY</button>
+        <button class="toggle-btn" id="autoBtn">🔁 Auto: Tắt</button>
+      </div>
+    </div>
+
+    <!-- Lịch sử thắng gần đây -->
+    <div class="history-panel">
+      <div class="history-title">Lịch sử thắng gần đây</div>
+      <div class="history-list" id="historyList">
+        <span style="color:#9e8cb8;">Chưa có lượt thắng nào. Chúc bạn may mắn!</span>
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      * Trò chơi mô phỏng giải trí sử dụng hoàn toàn xu ảo miễn phí, không có giá trị quy đổi tiền thật.
+    </div>
+  </div>
+
+  <!-- Màn hình BIG WIN / MEGA WIN / SUPER WIN -->
+  <div class="win-overlay" id="winOverlay">
+    <div class="win-tier" id="winTierText">BIG WIN!</div>
+    <div class="win-amount-big" id="winAmountBig">+0</div>
+    <p style="margin-top:14px;color:#e6d6ff;font-size:0.9rem;">Chạm bất kỳ đâu để tiếp tục</p>
+  </div>
+
+  <!-- Modal Bảng Trả Thưởng -->
+  <div class="modal-backdrop" id="paytableModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">📜 Bảng Trả Thưởng & Luật Chơi</div>
+        <button class="btn-pill info" id="closePaytable">Đóng</button>
+      </div>
+      <p style="font-size:0.82rem;color:#d8c2ff;margin-bottom:10px;line-height:1.5;">
+        • <strong>Ways to Win (Thắng liền kề):</strong> Chỉ cần có từ <strong>3 biểu tượng giống nhau</strong> trở lên xuất hiện liên tiếp từ <strong>cột 1 sang phải</strong> (không cần thẳng hàng).<br/>
+        • <strong>Cascade / Tumble:</strong> Biểu tượng thắng sẽ nổ và biểu tượng mới rơi xuống. Mỗi lần nổ liên tiếp, hệ số nhân tăng lên <strong>x1 → x2 → x3 → x5 → x10</strong> (trong Free Spins tăng gấp đôi!).<br/>
+        • <strong>3+ Scatter (⭐)</strong> kích hoạt <strong>10 Vòng Quay Miễn Phí</strong>.
+      </p>
+      <div class="paytable-grid" id="paytableGrid"></div>
+    </div>
+  </div>
+
+  <!-- Footer bắt buộc -->
+  <footer class="game-footer">SV: <strong>Phan thanh tình</strong> - <strong>123154</strong> - <strong>Đại học Đông Á</strong></footer>
+
+  <script>
+    // =========================================
+    // 1. CẤU HÌNH BIỂU TƯỢNG & ÂM THANH WEB AUDIO
+    // =========================================
+    const ROWS = 4;
+    const COLS = 5;
+
+    const SYMBOLS = [
+      { id: 'wild',    icon: '🦅', name: 'WILD',    mult: 0,    weight: 4,  color: '#ffd700' },
+      { id: 'scatter', icon: '⭐', name: 'SCATTER', mult: 0,    weight: 5,  color: '#00f5ff' },
+      { id: 'gun',     icon: '🔫', name: 'Súng Vàng', mult: 4.5, weight: 8,  color: '#ffdd57' },
+      { id: 'hat',     icon: '🤠', name: 'Mũ Cao Bồi', mult: 3.2, weight: 10, color: '#ffae42' },
+      { id: 'horse',   icon: '🐎', name: 'Ngựa Chiến', mult: 2.5, weight: 12, color: '#e6b8ff' },
+      { id: 'bag',     icon: '💰', name: 'Túi Vàng',   mult: 2.0, weight: 14, color: '#ffd700' },
+      { id: 'compass', icon: '🧭', name: 'La Bàn',     mult: 1.5, weight: 16, color: '#7ce7ff' },
+      { id: 'bullet',  icon: '🥈', name: 'Đạn Bạc',    mult: 1.2, weight: 18, color: '#cfd8dc' },
+      { id: 'A',       icon: '🅰️', name: 'Chữ A',      mult: 0.9, weight: 22, color: '#ff8a80' },
+      { id: 'K',       icon: '🇰', name: 'Chữ K',      mult: 0.75, weight: 24, color: '#ea80fc' },
+      { id: 'Q',       icon: '🇶', name: 'Chữ Q',      mult: 0.6, weight: 26, color: '#80d8ff' },
+      { id: 'J',       icon: '🇯', name: 'Chữ J',      mult: 0.5, weight: 28, color: '#ccff90' }
+    ];
+
+    const SYMBOL_MAP = Object.fromEntries(SYMBOLS.map(s => [s.id, s]));
+    const WEIGHTED_POOL = [];
+    SYMBOLS.forEach(sym => {
+      for (let i = 0; i < sym.weight; i++) WEIGHTED_POOL.push(sym.id);
+    });
+
+    const NORMAL_MULTS = [1, 2, 3, 5, 10];
+    const FREE_MULTS   = [2, 4, 6, 10, 20];
+
+    class SoundEngine {
+      constructor() {
+        this.enabled = true;
+        this.ctx = null;
+      }
+      init() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      }
+      tone(freq, dur, type = 'sine', vol = 0.07, slideTo = null) {
+        if (!this.enabled || !this.ctx) return;
+        try {
+          const o = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          o.type = type;
+          o.frequency.setValueAtTime(freq, this.ctx.currentTime);
+          if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, this.ctx.currentTime + dur);
+          g.gain.setValueAtTime(vol, this.ctx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + dur);
+          o.connect(g);
+          g.connect(this.ctx.destination);
+          o.start();
+          o.stop(this.ctx.currentTime + dur);
+        } catch (e) {}
+      }
+      spinTick() { this.tone(180 + Math.random() * 140, 0.05, 'triangle', 0.035); }
+      win(step)  {
+        const base = 420 + step * 90;
+        this.tone(base, 0.14, 'triangle', 0.09, base * 1.45);
+        setTimeout(() => this.tone(base * 1.5, 0.18, 'sine', 0.08), 80);
+      }
+      bigWin() {
+        [523, 659, 784, 1046].forEach((f, idx) => {
+          setTimeout(() => this.tone(f, 0.25, 'triangle', 0.1), idx * 95);
+        });
+      }
+      scatter() {
+        [440, 660, 880, 1100, 1320].forEach((f, idx) => {
+          setTimeout(() => this.tone(f, 0.2, 'sine', 0.09), idx * 80);
+        });
+      }
+      click() { this.tone(320, 0.04, 'sine', 0.04); }
+    }
+
+    const sound = new SoundEngine();
+
+    // =========================================
+    // 2. TRẠNG THÁI TRÒ CHƠI & PHẦN TỬ DOM
+    // =========================================
+    let balance = 10000000;
+    let currentBet = 50000;
+    let isAllIn = false;
+    let isSpinning = false;
+    let turboMode = false;
+    let autoMode = false;
+    let freeSpins = 0;
+    let board = [];
+    let winHistory = [];
+
+    const balanceEl = document.getElementById('balanceEl');
+    const reelGrid = document.getElementById('reelGrid');
+    const statusMsg = document.getElementById('statusMsg');
+    const winReadout = document.getElementById('winReadout');
+    const spinBtn = document.getElementById('spinBtn');
+    const turboBtn = document.getElementById('turboBtn');
+    const autoBtn = document.getElementById('autoBtn');
+    const refillBtn = document.getElementById('refillBtn');
+    const soundBtn = document.getElementById('soundBtn');
+    const freeSpinBanner = document.getElementById('freeSpinBanner');
+    const freeSpinCount = document.getElementById('freeSpinCount');
+    const multBar = document.getElementById('multBar');
+    const historyList = document.getElementById('historyList');
+    const winOverlay = document.getElementById('winOverlay');
+    const winTierText = document.getElementById('winTierText');
+    const winAmountBig = document.getElementById('winAmountBig');
+    const paytableBtn = document.getElementById('paytableBtn');
+    const paytableModal = document.getElementById('paytableModal');
+    const closePaytable = document.getElementById('closePaytable');
+    const paytableGrid = document.getElementById('paytableGrid');
+
+    function formatMoney(n) {
+      return Math.floor(n).toLocaleString('vi-VN');
+    }
+
+    function randomSymbol() {
+      return WEIGHTED_POOL[Math.floor(Math.random() * WEIGHTED_POOL.length)];
+    }
+
+    function updateBalanceUI() {
+      balanceEl.textContent = formatMoney(balance);
+    }
+
+    function updateMultiplierUI(activeIdx) {
+      const mults = freeSpins > 0 ? FREE_MULTS : NORMAL_MULTS;
+      const steps = multBar.querySelectorAll('.mult-step');
+      steps.forEach((el, idx) => {
+        el.textContent = `x${mults[idx]}`;
+        el.classList.toggle('active', idx === activeIdx);
+      });
+    }
+
+    function updateFreeSpinUI() {
+      if (freeSpins > 0) {
+        freeSpinBanner.classList.add('show');
+        freeSpinCount.textContent = freeSpins;
+      } else {
+        freeSpinBanner.classList.remove('show');
+      }
+    }
+
+    // =========================================
+    // 3. HIỆU ỨNG PHÁO HOA VÀNG (FX CANVAS)
+    // =========================================
+    const fxCanvas = document.getElementById('fxCanvas');
+    const fxCtx = fxCanvas.getContext('2d');
+    let particles = [];
+
+    function resizeFx() {
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeFx);
+    resizeFx();
+
+    function spawnFireworks(count = 70) {
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2.2;
+      const colors = ['#ffd700', '#fff3a1', '#ff2a5f', '#b026ff', '#00f5ff'];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 2.5 + Math.random() * 6.5;
+        particles.push({
+          x: cx + (Math.random() - 0.5) * 140,
+          y: cy + (Math.random() - 0.5) * 80,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2,
+          gravity: 0.12,
+          life: 1,
+          size: 3 + Math.random() * 4,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+    }
+
+    function fxLoop() {
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.life -= 0.015;
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        fxCtx.globalAlpha = p.life;
+        fxCtx.fillStyle = p.color;
+        fxCtx.beginPath();
+        fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        fxCtx.fill();
+      }
+      fxCtx.globalAlpha = 1;
+      requestAnimationFrame(fxLoop);
+    }
+    fxLoop();
+
+    // =========================================
+    // 4. VẼ LƯỚI QUAY & CƠ CHẾ WAYS TO WIN
+    // =========================================
+    function generateBoard() {
+      const b = [];
+      for (let r = 0; r < ROWS; r++) {
+        const row = [];
+        for (let c = 0; c < COLS; c++) row.push(randomSymbol());
+        b.push(row);
+      }
+      return b;
+    }
+
+    function renderBoard(winCoords = new Set(), isSpinAnim = false, tumbleCoords = new Set()) {
+      reelGrid.innerHTML = '';
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const symId = board[r][c];
+          const sym = SYMBOL_MAP[symId];
+          const cell = document.createElement('div');
+          cell.className = 'cell';
+          if (symId === 'wild') cell.classList.add('wild-cell');
+          if (symId === 'scatter') cell.classList.add('scatter-cell');
+          if (isSpinAnim) cell.classList.add('spinning');
+          if (winCoords.has(`${r}-${c}`)) cell.classList.add('win');
+          if (tumbleCoords.has(`${r}-${c}`)) cell.classList.add('tumble-in');
+
+          cell.innerHTML = `
+            <div class="sym-icon">${sym.icon}</div>
+            <div class="sym-text" style="color:${sym.color}">${sym.name}</div>
+            ${symId === 'wild' ? '<span class="sym-badge">x2</span>' : ''}
+          `;
+          reelGrid.appendChild(cell);
+        }
+      }
+    }
+
+    // Tính thắng theo kiểu PG Ways to Win (từ cột 0 liên tiếp sang phải)
+    function evaluateWins(bet) {
+      const winCoords = new Set();
+      let totalWin = 0;
+      let wildBonus = 1;
+
+      const regularIds = SYMBOLS.filter(s => s.id !== 'wild' && s.id !== 'scatter').map(s => s.id);
+
+      regularIds.forEach(symId => {
+        let ways = 1;
+        let matchCols = 0;
+        const tempCoords = [];
+
+        for (let c = 0; c < COLS; c++) {
+          const matchedRows = [];
+          for (let r = 0; r < ROWS; r++) {
+            if (board[r][c] === symId || board[r][c] === 'wild') {
+              matchedRows.push(r);
+            }
+          }
+          if (matchedRows.length > 0) {
+            matchCols++;
+            ways *= matchedRows.length;
+            matchedRows.forEach(r => tempCoords.push(`${r}-${c}`));
+          } else {
+            break;
+          }
+        }
+
+        if (matchCols >= 3) {
+          const sym = SYMBOL_MAP[symId];
+          const colFactor = matchCols === 3 ? 1 : matchCols === 4 ? 2.5 : 6;
+          // Mỗi ô tính thưởng dựa trên mức cược và số cách thắng
+          const winVal = bet * 0.14 * sym.mult * colFactor * Math.min(ways, 12);
+          totalWin += winVal;
+          tempCoords.forEach(coord => {
+            winCoords.add(coord);
+            const [rr, cc] = coord.split('-').map(Number);
+            if (board[rr][cc] === 'wild') wildBonus = 2;
+          });
+        }
+      });
+
+      // Đếm số Scatter
+      let scatterCount = 0;
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          if (board[r][c] === 'scatter') scatterCount++;
+        }
+      }
+
+      return { winCoords, totalWin: Math.round(totalWin * wildBonus), scatterCount };
+    }
+
+    function applyTumble(winCoords) {
+      const tumbleCoords = new Set();
+      for (let c = 0; c < COLS; c++) {
+        const survivors = [];
+        for (let r = ROWS - 1; r >= 0; r--) {
+          if (!winCoords.has(`${r}-${c}`)) survivors.push(board[r][c]);
+        }
+        const missing = ROWS - survivors.length;
+        for (let i = 0; i < missing; i++) {
+          survivors.push(randomSymbol());
+        }
+        for (let r = ROWS - 1, idx = 0; r >= 0; r--, idx++) {
+          board[r][c] = survivors[idx];
+          if (r < missing) tumbleCoords.add(`${r}-${c}`);
+        }
+      }
+      return tumbleCoords;
+    }
+
+    const sleep = ms => new Promise(res => setTimeout(res, ms));
+
+    function addHistory(amount, tag) {
+      winHistory.unshift({ amount, tag });
+      if (winHistory.length > 6) winHistory.pop();
+      historyList.innerHTML = winHistory
+        .map(h => `<span class="history-tag">${h.tag}: +${formatMoney(h.amount)}</span>`)
+        .join('');
+    }
+
+    function showBigWin(amount, bet) {
+      const ratio = amount / Math.max(bet, 1);
+      let label = 'BIG WIN!';
+      if (ratio >= 18) label = 'SUPER WIN!';
+      else if (ratio >= 8) label = 'MEGA WIN!';
+
+      winTierText.textContent = label;
+      winAmountBig.textContent = `+${formatMoney(amount)}`;
+      winOverlay.classList.add('show');
+      sound.bigWin();
+      spawnFireworks(95);
+    }
+
+    winOverlay.addEventListener('click', () => {
+      winOverlay.classList.remove('show');
+    });
+
+    // =========================================
+    // 5. VÒNG LẶP QUAY CHÍNH (SPIN & CASCADE)
+    // =========================================
+    async function spin() {
+      if (isSpinning) return;
+      sound.init();
+
+      const betAmount = isAllIn ? balance : currentBet;
+      const isFree = freeSpins > 0;
+
+      if (!isFree) {
+        if (balance < betAmount || betAmount <= 0) {
+          statusMsg.textContent = 'Hết xu ảo! Bấm "+ Nạp 5M miễn phí" để chơi tiếp nhé.';
+          autoMode = false;
+          autoBtn.classList.remove('active');
+          autoBtn.textContent = '🔁 Auto: Tắt';
+          return;
+        }
+        balance -= betAmount;
+        updateBalanceUI();
+      } else {
+        freeSpins--;
+        updateFreeSpinUI();
+      }
+
+      isSpinning = true;
+      spinBtn.disabled = true;
+      winReadout.textContent = 'Thắng: 0';
+      statusMsg.textContent = isFree ? 'Đang quay lượt MIỄN PHÍ...' : 'Đang quay kho báu...';
+
+      // Hiệu ứng quay mờ ngắn
+      const spinTicks = turboMode ? 4 : 8;
+      for (let i = 0; i < spinTicks; i++) {
+        board = generateBoard();
+        renderBoard(new Set(), true);
+        sound.spinTick();
+        await sleep(turboMode ? 45 : 70);
+      }
+
+      // Chốt kết quả lượt đầu
+      board = generateBoard();
+      renderBoard();
+
+      let cascadeIdx = 0;
+      let totalSpinWin = 0;
+      const mults = isFree ? FREE_MULTS : NORMAL_MULTS;
+      let triggeredFreeSpins = false;
+
+      while (true) {
+        updateMultiplierUI(Math.min(cascadeIdx, mults.length - 1));
+        const { winCoords, totalWin, scatterCount } = evaluateWins(betAmount);
+
+        if (scatterCount >= 3 && !triggeredFreeSpins) {
+          triggeredFreeSpins = true;
+          freeSpins += 10;
+          updateFreeSpinUI();
+          sound.scatter();
+          statusMsg.textContent = `⭐ TRÚNG ${scatterCount} SCATTER! Nhận +10 Vòng Quay Miễn Phí!`;
+          spawnFireworks(80);
+        }
+
+        if (winCoords.size === 0) break;
+
+        const activeMult = mults[Math.min(cascadeIdx, mults.length - 1)];
+        const stepWin = Math.round(totalWin * activeMult);
+        totalSpinWin += stepWin;
+
+        renderBoard(winCoords);
+        sound.win(cascadeIdx);
+        statusMsg.textContent = `Nổ dây chuyền x${activeMult}! +${formatMoney(stepWin)}`;
+        winReadout.textContent = `Thắng: ${formatMoney(totalSpinWin)}`;
+
+        await sleep(turboMode ? 320 : 620);
+
+        const tumbleCoords = applyTumble(winCoords);
+        renderBoard(new Set(), false, tumbleCoords);
+        await sleep(turboMode ? 180 : 320);
+
+        cascadeIdx++;
+      }
+
+      if (totalSpinWin > 0) {
+        balance += totalSpinWin;
+        updateBalanceUI();
+        winReadout.textContent = `Thắng: ${formatMoney(totalSpinWin)}`;
+        const ratio = totalSpinWin / Math.max(betAmount, 1);
+        const tag = ratio >= 18 ? 'SUPER' : ratio >= 8 ? 'MEGA' : ratio >= 3 ? 'BIG' : 'WIN';
+        addHistory(totalSpinWin, tag);
+
+        if (ratio >= 3) {
+          showBigWin(totalSpinWin, betAmount);
+        } else {
+          statusMsg.textContent = `Chúc mừng! Bạn thắng ${formatMoney(totalSpinWin)} xu ảo.`;
+        }
+      } else if (!triggeredFreeSpins) {
+        statusMsg.textContent = 'Chưa trúng lần này. Thử quay tiếp nhé!';
+      }
+
+      updateMultiplierUI(0);
+      isSpinning = false;
+      spinBtn.disabled = false;
+
+      // Tự động quay tiếp nếu đang bật Auto hoặc còn Free Spins
+      if (autoMode || freeSpins > 0) {
+        await sleep(turboMode ? 350 : 850);
+        if ((autoMode || freeSpins > 0) && !winOverlay.classList.contains('show')) {
+          spin();
+        }
+      }
+    }
+
+    // =========================================
+    // 6. SỰ KIỆN NÚT BẤM & BẢNG TRẢ THƯỞNG
+    // =========================================
+    spinBtn.addEventListener('click', spin);
+
+    refillBtn.addEventListener('click', () => {
+      sound.init();
+      sound.click();
+      balance += 5000000;
+      updateBalanceUI();
+      statusMsg.textContent = 'Đã nạp miễn phí +5,000,000 xu ảo! Chơi thoải mái nhé.';
+      spawnFireworks(40);
+    });
+
+    soundBtn.addEventListener('click', () => {
+      sound.init();
+      sound.enabled = !sound.enabled;
+      soundBtn.textContent = sound.enabled ? '🔊 Âm thanh' : '🔇 Tắt tiếng';
+    });
+
+    turboBtn.addEventListener('click', () => {
+      sound.click();
+      turboMode = !turboMode;
+      turboBtn.classList.toggle('active', turboMode);
+      turboBtn.textContent = turboMode ? '⚡ Turbo: Bật' : '⚡ Turbo: Tắt';
+    });
+
+    autoBtn.addEventListener('click', () => {
+      sound.click();
+      autoMode = !autoMode;
+      autoBtn.classList.toggle('active', autoMode);
+      autoBtn.textContent = autoMode ? '🔁 Auto: Bật' : '🔁 Auto: Tắt';
+      if (autoMode && !isSpinning) spin();
+    });
+
+    document.querySelectorAll('.chip-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sound.click();
+        document.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const val = btn.dataset.bet;
+        if (val === 'allin') {
+          isAllIn = true;
+          statusMsg.textContent = 'Đã chọn mức cược: ALL-IN!';
+        } else {
+          isAllIn = false;
+          currentBet = Number(val);
+          statusMsg.textContent = `Đã chọn mức cược: ${formatMoney(currentBet)} xu ảo.`;
+        }
+      });
+    });
+
+    paytableBtn.addEventListener('click', () => {
+      sound.click();
+      paytableModal.classList.add('show');
+    });
+    closePaytable.addEventListener('click', () => paytableModal.classList.remove('show'));
+    paytableModal.addEventListener('click', (e) => {
+      if (e.target === paytableModal) paytableModal.classList.remove('show');
+    });
+
+    function buildPaytable() {
+      paytableGrid.innerHTML = SYMBOLS.map(s => `
+        <div class="pt-item">
+          <div style="font-size:1.6rem;">${s.icon}</div>
+          <div>
+            <div style="font-weight:800;color:${s.color};">${s.name}</div>
+            <div style="color:#c9b8e6;font-size:0.72rem;">
+              ${s.id === 'wild' ? 'Thay thế mọi biểu tượng thường & nhân x2' :
+                s.id === 'scatter' ? '3+ biểu tượng: +10 Free Spins' :
+                `Hệ số cơ bản: x${s.mult}`}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Khởi tạo ban đầu
+    buildPaytable();
+    board = generateBoard();
+    renderBoard();
+    updateBalanceUI();
+  </script>
+</body>
+</html>
