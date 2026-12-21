@@ -2,8 +2,8 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Chú Khỉ Buồn: Đảo Bí Ẩn (8 Màn)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Chú Khỉ Buồn 2D - 100 Màn Thử Thách</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;800;900&display=swap" rel="stylesheet" />
@@ -11,10 +11,10 @@
     :root {
       --bg: #0f172a;
       --panel: #1e293b;
-      --border: #f59e0b;
       --gold: #fbbf24;
       --cyan: #38bdf8;
       --green: #4ade80;
+      --red: #f87171;
       --text: #f8fafc;
       --muted: #cbd5e1;
     }
@@ -25,220 +25,218 @@
       padding: 0;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
-      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
     }
 
     body {
       background: radial-gradient(circle at top, #1e3a5f 0%, #0f172a 65%, #020617 100%);
       color: var(--text);
-      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 10px;
+      padding: 8px;
+      overflow-x: hidden;
     }
 
     .app {
       width: 100%;
-      max-width: 900px;
+      max-width: 720px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
-    /* Header */
+    /* Header tối ưu mobile */
     .hud {
       background: rgba(30, 41, 59, 0.94);
-      border: 2px solid var(--border);
+      border: 2px solid var(--gold);
       border-radius: 14px;
-      padding: 10px 14px;
+      padding: 8px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .monkey-face {
+    .monkey-avatar {
       font-size: 2rem;
       line-height: 1;
-      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
+      transition: transform 0.2s ease;
     }
 
+    .monkey-avatar.happy { transform: scale(1.2) rotate(-8deg); }
+
     .title-group h1 {
-      font-size: 1.15rem;
+      font-size: 1rem;
       font-weight: 900;
       color: var(--gold);
       text-transform: uppercase;
-      letter-spacing: 0.4px;
     }
 
     .title-group span {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       color: var(--muted);
     }
 
-    .hud-right {
+    .hud-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
-    }
-
-    .badge {
-      background: #0f172a;
-      border: 1px solid #475569;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--gold);
     }
 
     .btn {
       background: #334155;
       border: 1px solid #64748b;
       color: #fff;
-      padding: 7px 12px;
+      padding: 7px 11px;
       border-radius: 10px;
-      font-size: 0.8rem;
-      font-weight: 700;
+      font-size: 0.76rem;
+      font-weight: 800;
       cursor: pointer;
-      transition: all 0.15s ease;
+      touch-action: manipulation;
     }
 
-    .btn:hover {
-      background: #475569;
-      border-color: var(--gold);
-    }
+    .btn:active { transform: scale(0.95); }
+    .btn.gold { background: rgba(251, 191, 36, 0.2); border-color: var(--gold); color: #fde68a; }
 
-    .btn.hint-btn {
-      background: rgba(251, 191, 36, 0.15);
-      border-color: var(--gold);
-      color: #fde68a;
-    }
-
-    /* Scene */
-    .scene-box {
+    /* Màn hình 2D tương tác */
+    .stage-2d {
       position: relative;
-      background: linear-gradient(180deg, #172554 0%, #1e293b 55%, #0f172a 100%);
-      border: 3px solid var(--border);
-      border-radius: 16px;
+      width: 100%;
       min-height: 360px;
-      padding: 18px;
+      border-radius: 16px;
+      border: 3px solid var(--gold);
+      background: linear-gradient(180deg, #0ea5e9 0%, #38bdf8 38%, #15803d 38%, #14532d 100%);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
-      overflow: hidden;
+      padding: 12px;
     }
 
-    .story {
-      background: rgba(15, 23, 42, 0.78);
-      border-left: 4px solid var(--cyan);
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 0.92rem;
-      line-height: 1.45;
-      color: #e2e8f0;
+    .stage-2d.theme-cave {
+      background: linear-gradient(180deg, #1e1b4b 0%, #312e81 45%, #1e293b 45%, #0f172a 100%);
     }
 
-    .play-area {
+    .stage-2d.theme-temple {
+      background: linear-gradient(180deg, #451a03 0%, #78350f 42%, #292524 42%, #1c1917 100%);
+    }
+
+    .story-pill {
+      background: rgba(15, 23, 42, 0.86);
+      border: 1px solid rgba(56, 189, 248, 0.6);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      line-height: 1.4;
+      color: #f1f5f9;
+      z-index: 2;
+    }
+
+    .interactive-zone {
       flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 16px;
-      padding: 20px 8px;
+      gap: 12px;
+      padding: 16px 4px;
+      z-index: 2;
     }
 
-    /* Interactive Objects */
-    .obj {
-      background: rgba(30, 41, 59, 0.92);
-      border: 2px solid #475569;
-      border-radius: 14px;
-      padding: 14px 18px;
-      min-width: 112px;
+    /* Nút vật thể 2D lớn dễ chạm trên mobile */
+    .obj-2d {
+      background: rgba(15, 23, 42, 0.88);
+      border: 2px solid #94a3b8;
+      border-radius: 16px;
+      min-width: 96px;
+      min-height: 96px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      touch-action: manipulation;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+      transition: transform 0.12s ease, border-color 0.15s ease;
     }
 
-    .obj:hover {
-      transform: translateY(-4px);
-      border-color: var(--gold);
-      box-shadow: 0 6px 18px rgba(251, 191, 36, 0.25);
+    .obj-2d:active { transform: scale(0.92); }
+    .obj-2d.active { border-color: var(--green); box-shadow: 0 0 16px rgba(74, 222, 128, 0.65); }
+    .obj-2d .ico { font-size: 2.3rem; line-height: 1; }
+    .obj-2d .lbl { font-size: 0.72rem; font-weight: 800; color: #e2e8f0; text-align: center; }
+
+    /* Bảng đèn / Xoay / Thứ tự */
+    .grid-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
     }
 
-    .obj:active {
-      transform: scale(0.95);
-    }
-
-    .obj .icon {
-      font-size: 2.5rem;
-      line-height: 1;
-    }
-
-    .obj .label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #e2e8f0;
-      text-align: center;
-    }
-
-    .obj.clue {
+    .pad-btn {
+      width: 62px;
+      height: 62px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
       background: rgba(15, 23, 42, 0.9);
-      border-style: dashed;
-      border-color: var(--cyan);
+      font-size: 1.7rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.1s ease, background 0.15s ease;
     }
 
-    /* Keypad / Input Puzzle */
-    .puzzle-panel {
+    .pad-btn:active { transform: scale(0.92); }
+    .pad-btn.on { background: #16a34a; border-color: #bbf7d0; box-shadow: 0 0 16px rgba(74, 222, 128, 0.75); }
+    .pad-btn.flash { background: #f59e0b; border-color: #fef08a; box-shadow: 0 0 20px #fde047; }
+
+    /* Nhập mật mã */
+    .code-box {
       background: rgba(15, 23, 42, 0.92);
       border: 2px solid var(--gold);
       border-radius: 14px;
-      padding: 16px;
+      padding: 12px;
+      width: 100%;
+      max-width: 300px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      max-width: 380px;
-      width: 100%;
+      gap: 8px;
     }
 
-    .puzzle-input {
+    .code-box input {
       width: 100%;
-      padding: 10px 14px;
+      padding: 10px;
       border-radius: 10px;
       border: 2px solid #475569;
-      background: #0f172a;
+      background: #020617;
       color: var(--gold);
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       font-weight: 900;
       text-align: center;
       letter-spacing: 3px;
       outline: none;
     }
 
-    .puzzle-input:focus {
-      border-color: var(--gold);
-    }
-
-    .btn-submit {
+    .code-box button {
       width: 100%;
-      padding: 10px;
+      padding: 11px;
       border-radius: 10px;
       border: none;
       background: linear-gradient(180deg, #fbbf24, #d97706);
@@ -248,129 +246,110 @@
       cursor: pointer;
     }
 
-    /* Lights / Switches */
-    .switch-row {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      justify-content: center;
+    /* Thanh trạng thái & Túi đồ */
+    .msg-pill {
+      background: rgba(2, 6, 23, 0.8);
+      border-radius: 10px;
+      padding: 7px 10px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #fde68a;
+      z-index: 2;
     }
 
-    .switch-btn {
-      width: 68px;
-      height: 68px;
-      border-radius: 14px;
-      border: 2px solid #64748b;
-      background: #1e293b;
-      font-size: 1.8rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.15s ease;
-    }
-
-    .switch-btn.on {
-      background: #166534;
-      border-color: #4ade80;
-      box-shadow: 0 0 18px rgba(74, 222, 128, 0.55);
-    }
-
-    /* Inventory */
     .inv-bar {
       background: rgba(15, 23, 42, 0.95);
       border: 2px solid #475569;
-      border-radius: 14px;
-      padding: 10px 14px;
+      border-radius: 12px;
+      padding: 8px 12px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .inv-label {
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--gold);
-      white-space: nowrap;
-    }
-
-    .inv-slots {
-      display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      flex: 1;
     }
 
+    .inv-title { font-size: 0.78rem; font-weight: 800; color: var(--gold); }
+    .inv-list { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
     .slot {
       background: #1e293b;
-      border: 2px solid #475569;
+      border: 2px solid #64748b;
       border-radius: 10px;
-      padding: 6px 12px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
       cursor: pointer;
     }
+    .slot.selected { border-color: var(--green); background: rgba(74, 222, 128, 0.2); }
 
-    .slot.selected {
-      border-color: var(--green);
-      background: rgba(74, 222, 128, 0.18);
-      box-shadow: 0 0 12px rgba(74, 222, 128, 0.4);
-    }
-
-    .msg-bar {
-      text-align: center;
-      font-size: 0.88rem;
-      font-weight: 700;
-      min-height: 22px;
-      color: #fde68a;
-    }
-
-    /* Overlay Win */
-    .overlay {
-      position: absolute;
+    /* Overlay & Modal chọn 100 màn */
+    .overlay, .modal {
+      position: fixed;
       inset: 0;
       background: rgba(2, 6, 23, 0.88);
       display: none;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
+      padding: 14px;
+      z-index: 50;
+    }
+
+    .overlay.show, .modal.show { display: flex; }
+
+    .card {
+      background: #1e293b;
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 18px;
+      width: 100%;
+      max-width: 420px;
       text-align: center;
-      padding: 20px;
-      gap: 12px;
-      z-index: 20;
-    }
-
-    .overlay.show {
       display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .overlay h2 {
-      font-size: 2rem;
-      color: var(--green);
+    .level-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      max-height: 55vh;
+      overflow-y: auto;
+      padding: 4px;
     }
 
-    .overlay p {
-      color: #e2e8f0;
-      max-width: 460px;
+    .lvl-btn {
+      padding: 9px 0;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #cbd5e1;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .lvl-btn.current { background: var(--gold); color: #0f172a; border-color: #fef08a; }
+    .lvl-btn.done { background: #166534; color: #fff; border-color: #4ade80; }
+
+    footer {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #cbd5e1;
       line-height: 1.5;
     }
 
-    footer {
-      margin-top: 10px;
-      text-align: center;
-      font-size: 0.88rem;
-      color: #cbd5e1;
-      line-height: 1.6;
+    footer strong {
+      color: var(--cyan);
+      text-shadow: 0 0 8px rgba(56, 189, 248, 0.45);
     }
 
-    footer strong {
-      color: #38bdf8;
-      text-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
-      font-weight: 800;
+    @media (max-width: 480px) {
+      .stage-2d { min-height: 330px; padding: 10px; }
+      .obj-2d { min-width: 82px; min-height: 82px; }
+      .obj-2d .ico { font-size: 2rem; }
+      .pad-btn { width: 54px; height: 54px; font-size: 1.45rem; }
     }
   </style>
 </head>
@@ -378,37 +357,48 @@
   <div class="app">
     <div class="hud">
       <div class="brand">
-        <div class="monkey-face" id="monkeyFace">😢</div>
+        <div class="monkey-avatar" id="monkeyAvatar">😢</div>
         <div class="title-group">
-          <h1>Chú Khỉ Buồn: Đảo Bí Ẩn</h1>
-          <span id="stageName">Màn 1 / 8: Khu Rừng Cổng Gỗ</span>
+          <h1>Chú Khỉ Buồn 2D</h1>
+          <span id="stageSub">Màn 1 / 100</span>
         </div>
       </div>
-      <div class="hud-right">
-        <div class="badge" id="progressBadge">Màn 1/8</div>
-        <button class="btn hint-btn" id="hintBtn">💡 Gợi ý</button>
-        <button class="btn" id="resetBtn">🔄 Chơi lại</button>
+      <div class="hud-actions">
+        <button class="btn" id="levelsBtn">📋 100 Màn</button>
+        <button class="btn gold" id="hintBtn">💡 Gợi ý</button>
       </div>
     </div>
 
-    <div class="scene-box">
-      <div class="story" id="storyText"></div>
-      <div class="play-area" id="playArea"></div>
-      <div class="msg-bar" id="msgBar">Hãy chạm vào đồ vật xung quanh để tìm manh mối!</div>
-
-      <div class="overlay" id="overlay">
-        <div style="font-size:3.5rem;" id="ovEmoji">😄</div>
-        <h2 id="ovTitle">Chú Khỉ Đã Cười!</h2>
-        <p id="ovText">Bạn đã giải xong màn này.</p>
-        <button class="btn-submit" style="max-width:220px;" id="nextBtn">Màn tiếp theo →</button>
-      </div>
+    <div class="stage-2d" id="stage2d">
+      <div class="story-pill" id="storyText">Đang tải màn chơi...</div>
+      <div class="interactive-zone" id="playArea"></div>
+      <div class="msg-pill" id="msgBar">Chạm vào vật phẩm để giải đố!</div>
     </div>
 
     <div class="inv-bar">
-      <div class="inv-label">🎒 Túi đồ:</div>
-      <div class="inv-slots" id="invSlots">
-        <span style="color:#64748b;font-size:0.8rem;">Trống</span>
+      <span class="inv-title">🎒 Túi đồ:</span>
+      <div class="inv-list" id="invList">
+        <span style="color:#64748b;font-size:0.76rem;">Trống</span>
       </div>
+    </div>
+  </div>
+
+  <!-- Overlay Qua Màn -->
+  <div class="overlay" id="winOverlay">
+    <div class="card">
+      <div style="font-size:3rem;" id="winEmoji">😄</div>
+      <h2 style="color:var(--green);" id="winTitle">Chú Khỉ Đã Cười!</h2>
+      <p style="color:#e2e8f0;font-size:0.9rem;" id="winDesc">Xuất sắc!</p>
+      <button class="btn" style="background:var(--gold);color:#0f172a;padding:12px;font-size:0.95rem;" id="nextBtn">Màn tiếp theo →</button>
+    </div>
+  </div>
+
+  <!-- Modal Chọn 100 Màn -->
+  <div class="modal" id="levelsModal">
+    <div class="card">
+      <h3 style="color:var(--gold);">Chọn Màn Chơi (1 – 100)</h3>
+      <div class="level-grid" id="levelGrid"></div>
+      <button class="btn" style="padding:10px;" id="closeLevelsBtn">Đóng</button>
     </div>
   </div>
 
@@ -418,41 +408,49 @@
   </footer>
 
   <script>
-    const SAVE_KEY = 'chu_khi_buon_8man_save';
-    const monkeyFace = document.getElementById('monkeyFace');
-    const stageName = document.getElementById('stageName');
-    const progressBadge = document.getElementById('progressBadge');
+    const TOTAL = 100;
+    const SAVE_KEY = 'chu_khi_buon_100man_v1';
+
+    let saved = { current: 1, maxUnlocked: 1 };
+    try {
+      const raw = JSON.parse(localStorage.getItem(SAVE_KEY));
+      if (raw && raw.current) saved = raw;
+    } catch (e) {}
+
+    let currentLevel = Math.min(TOTAL, Math.max(1, saved.current));
+    let maxUnlocked = Math.min(TOTAL, Math.max(currentLevel, saved.maxUnlocked || 1));
+    let inventory = [];
+    let selectedItem = null;
+    let currentHint = '';
+
+    const stage2d = document.getElementById('stage2d');
+    const monkeyAvatar = document.getElementById('monkeyAvatar');
+    const stageSub = document.getElementById('stageSub');
     const storyText = document.getElementById('storyText');
     const playArea = document.getElementById('playArea');
     const msgBar = document.getElementById('msgBar');
-    const invSlots = document.getElementById('invSlots');
-    const overlay = document.getElementById('overlay');
-    const ovEmoji = document.getElementById('ovEmoji');
-    const ovTitle = document.getElementById('ovTitle');
-    const ovText = document.getElementById('ovText');
+    const invList = document.getElementById('invList');
+    const winOverlay = document.getElementById('winOverlay');
+    const winTitle = document.getElementById('winTitle');
+    const winDesc = document.getElementById('winDesc');
     const nextBtn = document.getElementById('nextBtn');
-    const hintBtn = document.getElementById('hintBtn');
-    const resetBtn = document.getElementById('resetBtn');
+    const levelsModal = document.getElementById('levelsModal');
+    const levelGrid = document.getElementById('levelGrid');
 
-    let level = Number(localStorage.getItem(SAVE_KEY)) || 1;
-    let inventory = [];
-    let selectedItem = null;
-    let flags = {};
-
-    function saveProgress() {
-      localStorage.setItem(SAVE_KEY, level);
+    function save() {
+      localStorage.setItem(SAVE_KEY, JSON.stringify({ current: currentLevel, maxUnlocked }));
     }
 
-    function setMsg(text, isGood = false) {
+    function setMsg(text, good = false) {
       msgBar.textContent = text;
-      msgBar.style.color = isGood ? '#4ade80' : '#fde68a';
+      msgBar.style.color = good ? '#4ade80' : '#fde68a';
     }
 
     function addItem(id, icon, label) {
       if (inventory.some(i => i.id === id)) return;
       inventory.push({ id, icon, label });
       renderInv();
-      setMsg(`Bạn vừa nhặt được: ${icon} ${label}`, true);
+      setMsg(`Nhặt được: ${icon} ${label}`, true);
     }
 
     function removeItem(id) {
@@ -463,251 +461,284 @@
 
     function renderInv() {
       if (inventory.length === 0) {
-        invSlots.innerHTML = '<span style="color:#64748b;font-size:0.8rem;">Trống</span>';
+        invList.innerHTML = '<span style="color:#64748b;font-size:0.76rem;">Trống</span>';
         return;
       }
-      invSlots.innerHTML = '';
+      invList.innerHTML = '';
       inventory.forEach(item => {
-        const div = document.createElement('div');
-        div.className = 'slot' + (selectedItem === item.id ? ' selected' : '');
-        div.textContent = `${item.icon} ${item.label}`;
-        div.onclick = () => {
+        const el = document.createElement('div');
+        el.className = 'slot' + (selectedItem === item.id ? ' selected' : '');
+        el.textContent = `${item.icon} ${item.label}`;
+        el.onclick = () => {
           selectedItem = selectedItem === item.id ? null : item.id;
           renderInv();
-          setMsg(selectedItem ? `Đang cầm ${item.icon} ${item.label}. Hãy chạm vào nơi cần dùng!` : 'Đã bỏ chọn vật phẩm.');
+          setMsg(selectedItem ? `Đang cầm ${item.icon} ${item.label}` : 'Đã bỏ chọn vật phẩm.');
         };
-        invSlots.appendChild(div);
+        invList.appendChild(el);
       });
     }
 
-    function winLevel(text) {
-      monkeyFace.textContent = '😄';
-      ovEmoji.textContent = level === 8 ? '🎉' : '😄';
-      ovTitle.textContent = level === 8 ? 'PHÁ ĐẢO 8 MÀN!' : `HOÀN THÀNH MÀN ${level}!`;
-      ovText.textContent = text;
-      nextBtn.textContent = level === 8 ? 'Chơi lại từ Màn 1' : 'Màn tiếp theo →';
-      overlay.classList.add('show');
+    function winLevel(msg) {
+      monkeyAvatar.textContent = '😄';
+      monkeyAvatar.classList.add('happy');
+      if (currentLevel === maxUnlocked && maxUnlocked < TOTAL) maxUnlocked++;
+      save();
+      winTitle.textContent = currentLevel === TOTAL ? 'CHÚC MỪNG PHÁ ĐẢO 100 MÀN!' : `HOÀN THÀNH MÀN ${currentLevel}!`;
+      winDesc.textContent = msg;
+      nextBtn.textContent = currentLevel === TOTAL ? 'Chơi lại từ Màn 1' : 'Màn tiếp theo →';
+      winOverlay.classList.add('show');
     }
 
-    function makeObj(icon, label, onClick, isClue = false) {
+    function seededRandom(seed) {
+      let x = Math.sin(seed * 9999) * 10000;
+      return x - Math.floor(x);
+    }
+
+    function makeObj(icon, label, fn) {
       const div = document.createElement('div');
-      div.className = 'obj' + (isClue ? ' clue' : '');
-      div.innerHTML = `<div class="icon">${icon}</div><div class="label">${label}</div>`;
-      div.onclick = onClick;
+      div.className = 'obj-2d';
+      div.innerHTML = `<div class="ico">${icon}</div><div class="lbl">${label}</div>`;
+      div.onclick = fn;
       return div;
     }
 
-    function makeCodePanel(placeholder, answer, onWin, hintWrong = 'Sai mật mã rồi! Quan sát kỹ manh mối nhé.') {
-      const box = document.createElement('div');
-      box.className = 'puzzle-panel';
-      const input = document.createElement('input');
-      input.className = 'puzzle-input';
-      input.placeholder = placeholder;
-      input.autocomplete = 'off';
-      const btn = document.createElement('button');
-      btn.className = 'btn-submit';
-      btn.textContent = 'MỞ KHÓA';
-      btn.onclick = () => {
-        const val = input.value.trim().toUpperCase();
-        if (val === String(answer).toUpperCase()) {
-          onWin();
-        } else {
-          setMsg(hintWrong);
-        }
-      };
-      input.onkeydown = e => { if (e.key === 'Enter') btn.click(); };
-      box.append(input, btn);
-      return box;
-    }
-
-    const HINTS = {
-      1: 'Chạm vào bụi cỏ để tìm Chìa khóa, chọn Chìa khóa trong túi đồ rồi mở Rương gỗ!',
-      2: 'Số lượng chân của từng con vật trên bia đá: Chó (4), Nhện (8), Chim (2) → 482.',
-      3: 'Dùng Xẻng (trong đống đất) để đào Chìa vàng ở gốc cây, sau đó mở cửa hầm.',
-      4: 'Quy luật dãy số nhân đôi rồi trừ 1: 3 → 5 → 9 → 17 → 33.',
-      5: 'Bật đèn theo đúng quy luật sao cho cả 4 bóng đèn đều sáng xanh lá cùng lúc.',
-      6: 'Giải phép tính biểu tượng: 🍎+🍎=10 (🍎=5), 🍎+🍌=12 (🍌=7), 🍌×2-1 = 13.',
-      7: 'Nhặt Mảnh giấy để biết thứ tự màu sắc: ĐỎ → VÀNG → XANH → TÍM (gõ RVXT hoặc DVXT).',
-      8: 'Màn cuối: Lật tảng đá lấy Pin, lắp Pin vào Radar để đọc mã (7391), rồi nhập vào Két Báu Vật!'
-    };
-
-    function loadLevel(n) {
-      level = n;
-      saveProgress();
+    function loadLevel(lvl) {
+      currentLevel = lvl;
+      save();
       inventory = [];
       selectedItem = null;
-      flags = {};
       renderInv();
-      monkeyFace.textContent = '😢';
-      progressBadge.textContent = `Màn ${level}/8`;
-      overlay.classList.add('hidden');
-      overlay.classList.remove('show');
+      monkeyAvatar.textContent = '😢';
+      monkeyAvatar.classList.remove('happy');
+      winOverlay.classList.remove('show');
       playArea.innerHTML = '';
-      setMsg('Hãy quan sát kỹ và tương tác với các vật phẩm!');
 
-      if (level === 1) {
-        stageName.textContent = 'Màn 1 / 8: Khu Rừng Cổng Gỗ';
-        storyText.textContent = 'Chú khỉ đánh rơi chìa khóa rương chuối trong khu rừng. Hãy tìm nó để mở rương!';
-        playArea.append(
-          makeObj('🌿', 'Bụi cỏ', () => {
-            if (!flags.gotKey) {
-              flags.gotKey = true;
+      // Đổi bối cảnh 2D theo màn
+      stage2d.className = 'stage-2d';
+      if (lvl % 3 === 2) stage2d.classList.add('theme-cave');
+      else if (lvl % 3 === 0) stage2d.classList.add('theme-temple');
+
+      const type = (lvl - 1) % 6; // 6 dạng câu đố luân phiên
+
+      if (type === 0) {
+        // Dạng 1: Tìm vật phẩm & mở khóa 2D
+        stageSub.textContent = `Màn ${lvl} / 100 • Tìm & Mở Khóa`;
+        storyText.textContent = `Chú khỉ bị kẹt trước rương báu màn ${lvl}. Hãy lật đồ vật xung quanh để tìm chìa khóa!`;
+        const hiders = ['🌿', '🪨', '🛢️', '📦', '🪵', '🌵'];
+        const names = ['Bụi cỏ', 'Tảng đá', 'Thùng gỗ', 'Hộp cũ', 'Khúc cây', 'Xương rồng'];
+        const count = Math.min(5, 3 + Math.floor(lvl / 25));
+        const keyIdx = Math.floor(seededRandom(lvl) * count);
+        let found = false;
+        currentHint = `Chạm vào "${names[keyIdx]}" để lấy chìa khóa, chọn trong túi đồ rồi mở Rương!`;
+
+        for (let i = 0; i < count; i++) {
+          playArea.appendChild(makeObj(hiders[i], names[i], () => {
+            if (i === keyIdx && !found) {
+              found = true;
               addItem('key', '🔑', 'Chìa khóa');
             } else {
-              setMsg('Không còn gì trong bụi cỏ nữa.');
+              setMsg(`Không có gì ở ${names[i]} đâu.`);
             }
-          }),
-          makeObj('🪨', 'Tảng đá', () => setMsg('Chỉ có vài con kiến chạy dưới tảng đá.')),
-          makeObj('🧰', 'Rương chuối', () => {
-            if (selectedItem === 'key') {
-              removeItem('key');
-              winLevel('Tuyệt vời! Chú khỉ đã tìm thấy nải chuối vàng.');
-            } else {
-              setMsg('Rương đang bị khóa! Cần tìm và chọn đúng chìa khóa.');
-            }
-          })
-        );
+          }));
+        }
+        playArea.appendChild(makeObj('🧰', 'Rương báu', () => {
+          if (selectedItem === 'key') {
+            removeItem('key');
+            winLevel(`Bạn đã tìm đúng chìa khóa và mở rương màn ${lvl}!`);
+          } else {
+            setMsg('Rương bị khóa! Hãy tìm và chọn Chìa khóa trong túi đồ.');
+          }
+        }));
       }
+      else if (type === 1) {
+        // Dạng 2: Bảng Đèn Liên Hoàn
+        stageSub.textContent = `Màn ${lvl} / 100 • Đèn Liên Hoàn`;
+        storyText.textContent = 'Bấm 1 đèn sẽ đảo trạng thái chính nó và đèn kề cạnh. Hãy bật SÁNG tất cả bóng đèn!';
+        const n = lvl < 20 ? 3 : (lvl < 60 ? 4 : 5);
+        const lights = Array.from({ length: n }, (_, i) => i % 2 === 0);
+        currentHint = 'Bấm lần lượt các bóng đèn đang tối ở ngoài cùng hoặc ở giữa để đồng bộ ánh sáng xanh lá!';
 
-      else if (level === 2) {
-        stageName.textContent = 'Màn 2 / 8: Bia Đá Cổ';
-        storyText.textContent = 'Cánh cổng đá yêu cầu mật mã 3 chữ số dựa trên số lượng chân của 3 sinh vật.';
-        playArea.append(
-          makeObj('🐕', 'Chó = ?', () => setMsg('Con chó có 4 chân!'), true),
-          makeObj('🕷️', 'Nhện = ?', () => setMsg('Con nhện có 8 chân!'), true),
-          makeObj('🐦', 'Chim = ?', () => setMsg('Con chim có 2 chân!'), true),
-          makeCodePanel('Nhập mã 3 số...', '482', () => winLevel('Cánh cổng đá đã mở ra! Trí nhớ quá tốt.'))
-        );
-      }
-
-      else if (level === 3) {
-        stageName.textContent = 'Màn 3 / 8: Hang Động Bị Chôn';
-        storyText.textContent = 'Chìa khóa hầm bị chôn dưới gốc cây khô. Hãy tìm dụng cụ đào đất trước!';
-        playArea.append(
-          makeObj('🏜️', 'Đống cát', () => {
-            if (!flags.shovel) {
-              flags.shovel = true;
-              addItem('shovel', '⛏️', 'Xẻng nhỏ');
-            } else setMsg('Đống cát đã trống.');
-          }),
-          makeObj('🌳', 'Gốc cây khô', () => {
-            if (flags.goldKey) return setMsg('Bạn đã đào lấy chìa vàng rồi.');
-            if (selectedItem === 'shovel') {
-              removeItem('shovel');
-              flags.goldKey = true;
-              addItem('goldKey', '🗝️', 'Chìa vàng');
-            } else setMsg('Đất rất cứng, cần chọn Xẻng để đào!');
-          }),
-          makeObj('🚪', 'Cửa hầm', () => {
-            if (selectedItem === 'goldKey') {
-              removeItem('goldKey');
-              winLevel('Chú khỉ đã thoát khỏi hang động tối!');
-            } else setMsg('Cửa hầm khóa chặt bằng ổ khóa vàng.');
-          })
-        );
-      }
-
-      else if (level === 4) {
-        stageName.textContent = 'Màn 4 / 8: Tháp Quy Luật';
-        storyText.textContent = 'Cánh cửa tháp có dãy số bí ẩn: 3 — 5 — 9 — 17 — ? (Tìm số tiếp theo để mở cửa).';
-        playArea.append(
-          makeObj('📜', 'Manh mối', () => setMsg('Mỗi bước cộng thêm: +2, +4, +8, +16...'), true),
-          makeCodePanel('Nhập số tiếp theo...', '33', () => winLevel('Chính xác! Quy luật 3 +2 +4 +8 +16 = 33.'))
-        );
-      }
-
-      else if (level === 5) {
-        stageName.textContent = 'Màn 5 / 8: Bảng Đèn Liên Hoàn';
-        storyText.textContent = 'Khó hơn rồi đây! Bấm 1 công tắc sẽ đảo trạng thái của chính nó VÀ các công tắc bên cạnh. Hãy bật SÁNG cả 4 đèn!';
-        const lights = [false, true, false, true];
         const row = document.createElement('div');
-        row.className = 'switch-row';
-
-        function renderLights() {
+        row.className = 'grid-row';
+        function draw() {
           row.innerHTML = '';
-          lights.forEach((isOn, idx) => {
+          lights.forEach((on, i) => {
             const b = document.createElement('button');
-            b.className = 'switch-btn' + (isOn ? ' on' : '');
-            b.textContent = isOn ? '💡' : '🌑';
+            b.className = 'pad-btn' + (on ? ' on' : '');
+            b.textContent = on ? '💡' : '🌑';
             b.onclick = () => {
-              lights[idx] = !lights[idx];
-              if (idx > 0) lights[idx - 1] = !lights[idx - 1];
-              if (idx < lights.length - 1) lights[idx + 1] = !lights[idx + 1];
-              renderLights();
+              lights[i] = !lights[i];
+              if (i > 0) lights[i - 1] = !lights[i - 1];
+              if (i < n - 1) lights[i + 1] = !lights[i + 1];
+              draw();
               if (lights.every(Boolean)) {
-                setTimeout(() => winLevel('Quá đỉnh! Bạn đã bật sáng toàn bộ hệ thống đèn.'), 220);
+                setTimeout(() => winLevel(`Quá siêu! Bạn đã bật sáng cả ${n} bóng đèn.`), 180);
               }
             };
             row.appendChild(b);
           });
         }
-        renderLights();
-        playArea.append(row);
+        draw();
+        playArea.appendChild(row);
       }
+      else if (type === 2) {
+        // Dạng 3: Quy Luật Số
+        stageSub.textContent = `Màn ${lvl} / 100 • Quy Luật Số`;
+        const a = 2 + Math.floor(seededRandom(lvl) * 8);
+        const d = 2 + Math.floor(lvl / 10);
+        const seq = [a, a + d, a + 2 * d, a + 3 * d];
+        const ans = a + 4 * d;
+        storyText.textContent = `Cổng đá hiện dãy số bí ẩn: ${seq.join(' — ')} — ?`;
+        currentHint = `Mỗi số tiếp theo cộng thêm ${d}. Đáp án là ${ans}.`;
 
-      else if (level === 6) {
-        stageName.textContent = 'Màn 6 / 8: Khu Chợ Toán Học';
-        storyText.textContent = 'Người bán chuối đố bạn: 🍎 + 🍎 = 10 | 🍎 + 🍌 = 12 | Hỏi: (🍌 × 2) - 1 = ?';
-        playArea.append(
-          makeObj('🍎', 'Táo = ?', () => setMsg('2 quả táo bằng 10 → 1 quả táo = 5.'), true),
-          makeObj('🍌', 'Chuối = ?', () => setMsg('5 + Chuối = 12 → Chuối = 7.'), true),
-          makeCodePanel('Nhập đáp án...', '13', () => winLevel('Chuẩn xác! (7 × 2) - 1 = 13.'))
-        );
+        const box = document.createElement('div');
+        box.className = 'code-box';
+        box.innerHTML = `<input type="number" id="ansInp" placeholder="Nhập số tiếp theo" inputmode="numeric"/><button id="subBtn">MỞ CỔNG</button>`;
+        playArea.appendChild(box);
+        document.getElementById('subBtn').onclick = () => {
+          if (Number(document.getElementById('ansInp').value) === ans) {
+            winLevel(`Chuẩn xác! Số tiếp theo là ${ans}.`);
+          } else {
+            setMsg('Sai rồi! Tính kỹ khoảng cách giữa các số nhé.');
+          }
+        };
       }
+      else if (type === 3) {
+        // Dạng 4: Trí Nhớ Thứ Tự Đèn
+        stageSub.textContent = `Màn ${lvl} / 100 • Trí Nhớ 2D`;
+        const icons = ['🔴', '🟡', '🟢', '🔵'];
+        const len = Math.min(6, 3 + Math.floor(lvl / 25));
+        const pattern = Array.from({ length: len }, (_, i) => Math.floor(seededRandom(lvl + i * 7) * 4));
+        let userStep = 0;
+        let playingSeq = false;
+        currentHint = `Thứ tự màu: ${pattern.map(i => icons[i]).join(' ')}`;
+        storyText.textContent = 'Nhấn "Xem lại tín hiệu" rồi chạm lại đúng thứ tự các nút màu!';
 
-      else if (level === 7) {
-        stageName.textContent = 'Màn 7 / 8: Mật Mã Sắc Màu';
-        storyText.textContent = 'Giải mã thứ tự màu để mở khóa kho cổ vật. Nhập chữ cái đầu không dấu (VD: ABCD).';
-        playArea.append(
-          makeObj('📄', 'Mảnh giấy rách', () => {
-            setMsg('Thứ tự: 1.ĐỎ (D) → 2.VÀNG (V) → 3.XANH (X) → 4.TÍM (T)', true);
-          }, true),
-          makeObj('🎨', 'Bảng màu', () => setMsg('Chú ý: Đỏ viết tắt là D (hoặc không dấu).')),
-          makeCodePanel('Nhập 4 chữ cái...', 'DVXT', () => winLevel('Mở khóa thành công! Chỉ còn 1 màn cuối cùng.'))
-        );
-      }
+        const wrap = document.createElement('div');
+        wrap.style.display = 'flex';
+        wrap.style.flexDirection = 'column';
+        wrap.style.alignItems = 'center';
+        wrap.style.gap = '12px';
 
-      else if (level === 8) {
-        stageName.textContent = 'Màn 8 / 8: Kho Báu Đảo Bí Ẩn';
-        storyText.textContent = 'Màn cuối! Hãy tìm nguồn điện cho Radar để giải mã Két Báu Vật khổng lồ!';
-        playArea.append(
-          makeObj('🪨', 'Tảng đá lớn', () => {
-            if (!flags.battery) {
-              flags.battery = true;
-              addItem('battery', '🔋', 'Pin năng lượng');
-            } else setMsg('Không còn gì dưới tảng đá.');
-          }),
-          makeObj('📡', 'Máy Radar', () => {
-            if (flags.radarOn) return setMsg('Màn hình Radar hiện số: 7 - 3 - 9 - 1', true);
-            if (selectedItem === 'battery') {
-              removeItem('battery');
-              flags.radarOn = true;
-              setMsg('Radar đã lên nguồn! Mã bí mật hiện ra: 7391', true);
+        const row = document.createElement('div');
+        row.className = 'grid-row';
+        const btns = icons.map((ic, i) => {
+          const b = document.createElement('button');
+          b.className = 'pad-btn';
+          b.textContent = ic;
+          b.onclick = () => {
+            if (playingSeq) return;
+            if (i === pattern[userStep]) {
+              userStep++;
+              setMsg(`Đúng ${userStep}/${len}!`);
+              if (userStep === len) winLevel('Trí nhớ tuyệt vời!');
             } else {
-              setMsg('Radar bị tắt nguồn! Cần tìm Pin năng lượng.');
+              userStep = 0;
+              setMsg('Nhầm thứ tự rồi! Bấm lại từ đầu nhé.');
             }
-          }),
-          makeCodePanel('Mã két sắt 4 số...', '7391', () => {
-            winLevel('Chúc mừng bạn đã giải phá đảo toàn bộ 8 màn Chú Khỉ Buồn: Đảo Bí Ẩn!');
-          })
-        );
+          };
+          row.appendChild(b);
+          return b;
+        });
+
+        const replayBtn = document.createElement('button');
+        replayBtn.className = 'btn gold';
+        replayBtn.textContent = '▶ Xem tín hiệu';
+        replayBtn.onclick = async () => {
+          if (playingSeq) return;
+          playingSeq = true;
+          userStep = 0;
+          for (const p of pattern) {
+            btns[p].classList.add('flash');
+            await new Promise(r => setTimeout(r, 420));
+            btns[p].classList.remove('flash');
+            await new Promise(r => setTimeout(r, 180));
+          }
+          playingSeq = false;
+          setMsg('Đến lượt bạn chạm lại!');
+        };
+
+        wrap.append(row, replayBtn);
+        playArea.appendChild(wrap);
       }
+      else if (type === 4) {
+        // Dạng 5: Toán Học Biểu Tượng
+        stageSub.textContent = `Màn ${lvl} / 100 • Toán Biểu Tượng`;
+        const x = 2 + Math.floor(seededRandom(lvl) * 7);
+        const y = 3 + Math.floor(seededRandom(lvl + 3) * 8);
+        const ans = x + y * 2;
+        storyText.textContent = `🍎 + 🍎 = ${x * 2}  |  🍎 + 🍌 = ${x + y}  |  Hỏi: 🍎 + (🍌 × 2) = ?`;
+        currentHint = `🍎 = ${x}, 🍌 = ${y}. Đáp án = ${ans}.`;
+
+        const box = document.createElement('div');
+        box.className = 'code-box';
+        box.innerHTML = `<input type="number" id="mathInp" placeholder="Nhập đáp án" inputmode="numeric"/><button id="mathBtn">TRẢ LỜI</button>`;
+        playArea.appendChild(box);
+        document.getElementById('mathBtn').onclick = () => {
+          if (Number(document.getElementById('mathInp').value) === ans) {
+            winLevel(`Chính xác! Đáp án là ${ans}.`);
+          } else {
+            setMsg('Chưa đúng! Tính lại giá trị từng loại quả nhé.');
+          }
+        };
+      }
+      else {
+        // Dạng 6: Xoay Ký Hiệu Cổ Đại
+        stageSub.textContent = `Màn ${lvl} / 100 • Xoay Biểu Tượng`;
+        storyText.textContent = 'Chạm vào từng mũi tên để xoay cho đến khi TẤT CẢ đều chỉ LÊN TRÊN (⬆️)!';
+        const dirs = ['⬆️', '➡️', '⬇️', '⬅️'];
+        const count = lvl < 40 ? 4 : 5;
+        const state = Array.from({ length: count }, (_, i) => 1 + (i % 3));
+        currentHint = 'Cứ chạm liên tục vào các mũi tên chưa phải ⬆️ để xoay đúng hướng.';
+
+        const row = document.createElement('div');
+        row.className = 'grid-row';
+        function drawDirs() {
+          row.innerHTML = '';
+          state.forEach((d, i) => {
+            const b = document.createElement('button');
+            b.className = 'pad-btn' + (d === 0 ? ' on' : '');
+            b.textContent = dirs[d];
+            b.onclick = () => {
+              state[i] = (state[i] + 1) % 4;
+              drawDirs();
+              if (state.every(v => v === 0)) {
+                setTimeout(() => winLevel('Tất cả cổ ngữ đã thẳng hàng!'), 180);
+              }
+            };
+            row.appendChild(b);
+          });
+        }
+        drawDirs();
+        playArea.appendChild(row);
+      }
+
+      setMsg('Chạm vào màn hình để giải đố!');
     }
 
-    nextBtn.onclick = () => {
-      if (level >= 8) loadLevel(1);
-      else loadLevel(level + 1);
-    };
+    function openLevelsModal() {
+      levelGrid.innerHTML = '';
+      for (let i = 1; i <= TOTAL; i++) {
+        const b = document.createElement('button');
+        b.className = 'lvl-btn';
+        if (i === currentLevel) b.classList.add('current');
+        else if (i < maxUnlocked) b.classList.add('done');
+        b.textContent = i;
+        b.onclick = () => {
+          levelsModal.classList.remove('show');
+          loadLevel(i);
+        };
+        levelGrid.appendChild(b);
+      }
+      levelsModal.classList.add('show');
+    }
 
-    hintBtn.onclick = () => {
-      setMsg(`Gợi ý: ${HINTS[level]}`);
-    };
+    nextBtn.onclick = () => loadLevel(currentLevel >= TOTAL ? 1 : currentLevel + 1);
+    document.getElementById('hintBtn').onclick = () => setMsg(`Gợi ý: ${currentHint}`);
+    document.getElementById('levelsBtn').onclick = openLevelsModal;
+    document.getElementById('closeLevelsBtn').onclick = () => levelsModal.classList.remove('show');
 
-    resetBtn.onclick = () => {
-      loadLevel(1);
-    };
-
-    loadLevel(level);
+    loadLevel(currentLevel);
   </script>
 </body>
 </html>
