@@ -412,6 +412,38 @@
       pointer-events: none;
     }
     footer strong { color: #38bdf8; }
+    /* Sửa triệt để lỗi tối mờ & không bấm được vào 20 ô chọn map */
+.vignette,
+.blood-splatter,
+.locker-overlay,
+.mini-scare {
+  pointer-events: none !important;
+}
+
+.overlay {
+  z-index: 40 !important;
+  background: #020305 !important;
+}
+
+.player-bar,
+.stage-grid,
+.stage-card {
+  position: relative !important;
+  z-index: 50 !important;
+  pointer-events: auto !important;
+}
+
+.stage-card {
+  background: #1e293b !important;
+  border: 2px solid #94a3b8 !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+.stage-card:hover {
+  background: #334155 !important;
+  border-color: #ef4444 !important;
+}
   </style>
 </head>
 <body>
