@@ -326,15 +326,21 @@
       max-width: 860px;
     }
     .stage-card {
-      background: #0f172a;
-      border: 2px solid #475569;
-      border-radius: 12px;
-      padding: 9px 10px;
-      cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.14s ease;
-      text-align: left;
-    }
-    .stage-card:hover { border-color: #ef4444; transform: translateY(-2px); }
+  background: #1e293b;
+  border: 2px solid #94a3b8;
+  border-radius: 12px;
+  padding: 9px 10px;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+  text-align: left;
+  position: relative;
+  z-index: 2;
+}
+.stage-card:hover {
+  background: #334155;
+  border-color: #ef4444;
+  transform: translateY(-2px);
+}
     .stage-card h3 { color: #fbbf24; font-size: 0.78rem; margin-bottom: 3px; }
     .stage-card span { color: #94a3b8; font-size: 0.66rem; line-height: 1.35; display: block; }
     .diff-badge {
