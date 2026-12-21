@@ -3,18 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Chú Khỉ Buồn 2D - 100 Màn Thử Thách</title>
+  <title>Chú Khỉ Buồn 3D - 100 Màn Thử Thách</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
   <style>
     :root {
       --bg: #0f172a;
-      --panel: #1e293b;
       --gold: #fbbf24;
       --cyan: #38bdf8;
       --green: #4ade80;
-      --red: #f87171;
       --text: #f8fafc;
       --muted: #cbd5e1;
     }
@@ -25,7 +24,7 @@
       padding: 0;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
-      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
     }
 
     body {
@@ -42,13 +41,12 @@
 
     .app {
       width: 100%;
-      max-width: 720px;
+      max-width: 760px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    /* Header tối ưu mobile */
     .hud {
       background: rgba(30, 41, 59, 0.94);
       border: 2px solid var(--gold);
@@ -61,38 +59,11 @@
       flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .monkey-avatar {
-      font-size: 2rem;
-      line-height: 1;
-      transition: transform 0.2s ease;
-    }
-
-    .monkey-avatar.happy { transform: scale(1.2) rotate(-8deg); }
-
-    .title-group h1 {
-      font-size: 1rem;
-      font-weight: 900;
-      color: var(--gold);
-      text-transform: uppercase;
-    }
-
-    .title-group span {
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
-
-    .hud-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .brand { display: flex; align-items: center; gap: 8px; }
+    .monkey-avatar { font-size: 1.9rem; line-height: 1; }
+    .title-group h1 { font-size: 1rem; font-weight: 900; color: var(--gold); text-transform: uppercase; }
+    .title-group span { font-size: 0.74rem; color: var(--muted); }
+    .hud-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .btn {
       background: #334155;
@@ -105,157 +76,137 @@
       cursor: pointer;
       touch-action: manipulation;
     }
-
-    .btn:active { transform: scale(0.95); }
     .btn.gold { background: rgba(251, 191, 36, 0.2); border-color: var(--gold); color: #fde68a; }
 
-    /* Màn hình 2D tương tác */
-    .stage-2d {
+    /* Khung sân khấu 3D */
+    .viewport-3d {
       position: relative;
       width: 100%;
-      min-height: 360px;
+      height: 230px;
       border-radius: 16px;
       border: 3px solid var(--gold);
-      background: linear-gradient(180deg, #0ea5e9 0%, #38bdf8 38%, #15803d 38%, #14532d 100%);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
       overflow: hidden;
+      background: #0b1120;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      touch-action: none;
+    }
+
+    #threeCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .view-tag {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.6);
+      color: var(--cyan);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    /* Bảng giải đố phía dưới */
+    .panel {
+      background: rgba(30, 41, 59, 0.94);
+      border: 2px solid #475569;
+      border-radius: 16px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: 12px;
+      gap: 10px;
     }
 
-    .stage-2d.theme-cave {
-      background: linear-gradient(180deg, #1e1b4b 0%, #312e81 45%, #1e293b 45%, #0f172a 100%);
-    }
-
-    .stage-2d.theme-temple {
-      background: linear-gradient(180deg, #451a03 0%, #78350f 42%, #292524 42%, #1c1917 100%);
-    }
-
-    .story-pill {
-      background: rgba(15, 23, 42, 0.86);
-      border: 1px solid rgba(56, 189, 248, 0.6);
-      border-radius: 12px;
-      padding: 8px 12px;
+    .story {
+      background: rgba(15, 23, 42, 0.85);
+      border-left: 4px solid var(--cyan);
+      border-radius: 8px;
+      padding: 8px 10px;
       font-size: 0.84rem;
       line-height: 1.4;
-      color: #f1f5f9;
-      z-index: 2;
+      color: #e2e8f0;
     }
 
-    .interactive-zone {
-      flex: 1;
+    .play-area {
       display: flex;
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 12px;
-      padding: 16px 4px;
-      z-index: 2;
+      gap: 10px;
+      min-height: 112px;
     }
 
-    /* Nút vật thể 2D lớn dễ chạm trên mobile */
-    .obj-2d {
-      background: rgba(15, 23, 42, 0.88);
-      border: 2px solid #94a3b8;
-      border-radius: 16px;
-      min-width: 96px;
-      min-height: 96px;
-      padding: 10px;
+    .obj-btn {
+      background: #0f172a;
+      border: 2px solid #64748b;
+      border-radius: 14px;
+      min-width: 86px;
+      min-height: 86px;
+      padding: 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
       cursor: pointer;
       touch-action: manipulation;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
-      transition: transform 0.12s ease, border-color 0.15s ease;
     }
-
-    .obj-2d:active { transform: scale(0.92); }
-    .obj-2d.active { border-color: var(--green); box-shadow: 0 0 16px rgba(74, 222, 128, 0.65); }
-    .obj-2d .ico { font-size: 2.3rem; line-height: 1; }
-    .obj-2d .lbl { font-size: 0.72rem; font-weight: 800; color: #e2e8f0; text-align: center; }
-
-    /* Bảng đèn / Xoay / Thứ tự */
-    .grid-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
+    .obj-btn:active { transform: scale(0.93); }
+    .obj-btn .ico { font-size: 2rem; line-height: 1; }
+    .obj-btn .lbl { font-size: 0.7rem; font-weight: 800; color: #e2e8f0; text-align: center; }
 
     .pad-btn {
-      width: 62px;
-      height: 62px;
-      border-radius: 14px;
-      border: 2px solid #cbd5e1;
-      background: rgba(15, 23, 42, 0.9);
-      font-size: 1.7rem;
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      border: 2px solid #94a3b8;
+      background: #0f172a;
+      font-size: 1.5rem;
       color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       cursor: pointer;
-      touch-action: manipulation;
-      transition: transform 0.1s ease, background 0.15s ease;
     }
+    .pad-btn.on { background: #16a34a; border-color: #bbf7d0; box-shadow: 0 0 14px rgba(74, 222, 128, 0.7); }
+    .pad-btn.flash { background: #f59e0b; border-color: #fef08a; box-shadow: 0 0 18px #fde047; }
 
-    .pad-btn:active { transform: scale(0.92); }
-    .pad-btn.on { background: #16a34a; border-color: #bbf7d0; box-shadow: 0 0 16px rgba(74, 222, 128, 0.75); }
-    .pad-btn.flash { background: #f59e0b; border-color: #fef08a; box-shadow: 0 0 20px #fde047; }
-
-    /* Nhập mật mã */
     .code-box {
-      background: rgba(15, 23, 42, 0.92);
-      border: 2px solid var(--gold);
-      border-radius: 14px;
-      padding: 12px;
-      width: 100%;
-      max-width: 300px;
       display: flex;
-      flex-direction: column;
       gap: 8px;
-    }
-
-    .code-box input {
       width: 100%;
+      max-width: 340px;
+    }
+    .code-box input {
+      flex: 1;
       padding: 10px;
       border-radius: 10px;
       border: 2px solid #475569;
       background: #020617;
       color: var(--gold);
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       font-weight: 900;
       text-align: center;
-      letter-spacing: 3px;
       outline: none;
     }
-
     .code-box button {
-      width: 100%;
-      padding: 11px;
+      padding: 10px 16px;
       border-radius: 10px;
       border: none;
       background: linear-gradient(180deg, #fbbf24, #d97706);
       color: #0f172a;
-      font-size: 0.95rem;
       font-weight: 900;
       cursor: pointer;
     }
 
-    /* Thanh trạng thái & Túi đồ */
-    .msg-pill {
-      background: rgba(2, 6, 23, 0.8);
-      border-radius: 10px;
-      padding: 7px 10px;
+    .msg {
       text-align: center;
       font-size: 0.82rem;
       font-weight: 700;
       color: #fde68a;
-      z-index: 2;
+      min-height: 20px;
     }
 
     .inv-bar {
@@ -268,21 +219,19 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-
     .inv-title { font-size: 0.78rem; font-weight: 800; color: var(--gold); }
     .inv-list { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
     .slot {
       background: #1e293b;
       border: 2px solid #64748b;
       border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 0.78rem;
+      padding: 5px 10px;
+      font-size: 0.76rem;
       font-weight: 800;
       cursor: pointer;
     }
     .slot.selected { border-color: var(--green); background: rgba(74, 222, 128, 0.2); }
 
-    /* Overlay & Modal chọn 100 màn */
     .overlay, .modal {
       position: fixed;
       inset: 0;
@@ -293,7 +242,6 @@
       padding: 14px;
       z-index: 50;
     }
-
     .overlay.show, .modal.show { display: flex; }
 
     .card {
@@ -315,9 +263,7 @@
       gap: 6px;
       max-height: 55vh;
       overflow-y: auto;
-      padding: 4px;
     }
-
     .lvl-btn {
       padding: 9px 0;
       border-radius: 8px;
@@ -325,32 +271,19 @@
       background: #0f172a;
       color: #cbd5e1;
       font-weight: 800;
-      font-size: 0.82rem;
       cursor: pointer;
     }
-
-    .lvl-btn.current { background: var(--gold); color: #0f172a; border-color: #fef08a; }
+    .lvl-btn.current { background: var(--gold); color: #0f172a; }
     .lvl-btn.done { background: #166534; color: #fff; border-color: #4ade80; }
 
     footer {
       margin-top: 8px;
       text-align: center;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: #cbd5e1;
       line-height: 1.5;
     }
-
-    footer strong {
-      color: var(--cyan);
-      text-shadow: 0 0 8px rgba(56, 189, 248, 0.45);
-    }
-
-    @media (max-width: 480px) {
-      .stage-2d { min-height: 330px; padding: 10px; }
-      .obj-2d { min-width: 82px; min-height: 82px; }
-      .obj-2d .ico { font-size: 2rem; }
-      .pad-btn { width: 54px; height: 54px; font-size: 1.45rem; }
-    }
+    footer strong { color: var(--cyan); }
   </style>
 </head>
 <body>
@@ -359,7 +292,7 @@
       <div class="brand">
         <div class="monkey-avatar" id="monkeyAvatar">😢</div>
         <div class="title-group">
-          <h1>Chú Khỉ Buồn 2D</h1>
+          <h1>Chú Khỉ Buồn 3D</h1>
           <span id="stageSub">Màn 1 / 100</span>
         </div>
       </div>
@@ -369,16 +302,23 @@
       </div>
     </div>
 
-    <div class="stage-2d" id="stage2d">
-      <div class="story-pill" id="storyText">Đang tải màn chơi...</div>
-      <div class="interactive-zone" id="playArea"></div>
-      <div class="msg-pill" id="msgBar">Chạm vào vật phẩm để giải đố!</div>
+    <!-- Màn hình 3D Three.js -->
+    <div class="viewport-3d" id="viewport3d">
+      <canvas id="threeCanvas"></canvas>
+      <div class="view-tag">🧊 Thế giới 3D • Vuốt để xoay</div>
+    </div>
+
+    <!-- Khu vực tương tác câu đố -->
+    <div class="panel">
+      <div class="story" id="storyText">Đang tải màn chơi 3D...</div>
+      <div class="play-area" id="playArea"></div>
+      <div class="msg" id="msgBar">Chạm vào vật phẩm để giải đố!</div>
     </div>
 
     <div class="inv-bar">
       <span class="inv-title">🎒 Túi đồ:</span>
       <div class="inv-list" id="invList">
-        <span style="color:#64748b;font-size:0.76rem;">Trống</span>
+        <span style="color:#64748b;font-size:0.75rem;">Trống</span>
       </div>
     </div>
   </div>
@@ -386,7 +326,7 @@
   <!-- Overlay Qua Màn -->
   <div class="overlay" id="winOverlay">
     <div class="card">
-      <div style="font-size:3rem;" id="winEmoji">😄</div>
+      <div style="font-size:3rem;">😄</div>
       <h2 style="color:var(--green);" id="winTitle">Chú Khỉ Đã Cười!</h2>
       <p style="color:#e2e8f0;font-size:0.9rem;" id="winDesc">Xuất sắc!</p>
       <button class="btn" style="background:var(--gold);color:#0f172a;padding:12px;font-size:0.95rem;" id="nextBtn">Màn tiếp theo →</button>
@@ -398,7 +338,7 @@
     <div class="card">
       <h3 style="color:var(--gold);">Chọn Màn Chơi (1 – 100)</h3>
       <div class="level-grid" id="levelGrid"></div>
-      <button class="btn" style="padding:10px;" id="closeLevelsBtn">Đóng</button>
+      <button class="btn" id="closeLevelsBtn">Đóng</button>
     </div>
   </div>
 
@@ -408,9 +348,143 @@
   </footer>
 
   <script>
-    const TOTAL = 100;
-    const SAVE_KEY = 'chu_khi_buon_100man_v1';
+    // ============== PHẦN 1: DỰNG THẾ GIỚI 3D (THREE.JS) ==============
+    const container3D = document.getElementById('viewport3d');
+    const canvas3D = document.getElementById('threeCanvas');
 
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0ea5e9);
+
+    const camera = new THREE.PerspectiveCamera(45, container3D.clientWidth / container3D.clientHeight, 0.1, 100);
+    camera.position.set(0, 3.8, 7.5);
+    camera.lookAt(0, 0.8, 0);
+
+    const renderer = new THREE.WebGLRenderer({ canvas: canvas3D, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(container3D.clientWidth, container3D.clientHeight);
+
+    // Ánh sáng
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+    scene.add(ambientLight);
+    const dirLight = new THREE.DirectionalLight(0xfff7ed, 1.1);
+    dirLight.position.set(5, 9, 6);
+    scene.add(dirLight);
+
+    // Mặt đất 3D
+    const groundGeo = new THREE.CylinderGeometry(5.2, 5.6, 0.8, 28);
+    const groundMat = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.85 });
+    const ground = new THREE.Mesh(groundGeo, groundMat);
+    ground.position.y = -0.4;
+    scene.add(ground);
+
+    // Nhóm vật thể 3D xoay theo vuốt
+    const worldGroup = new THREE.Group();
+    scene.add(worldGroup);
+
+    // Nhân vật khỉ 3D cách điệu (đầu, tai, mặt)
+    const monkeyGroup = new THREE.Group();
+    const headMesh = new THREE.Mesh(
+      new THREE.SphereGeometry(0.65, 20, 20),
+      new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.6 })
+    );
+    headMesh.position.y = 1.0;
+    monkeyGroup.add(headMesh);
+
+    const earGeo = new THREE.SphereGeometry(0.24, 14, 14);
+    const earMat = new THREE.MeshStandardMaterial({ color: 0x92400e });
+    const earL = new THREE.Mesh(earGeo, earMat); earL.position.set(-0.62, 1.15, 0);
+    const earR = new THREE.Mesh(earGeo, earMat); earR.position.set(0.62, 1.15, 0);
+    monkeyGroup.add(earL, earR);
+
+    const chestMesh = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.45, 0.55, 0.9, 16),
+      new THREE.MeshStandardMaterial({ color: 0x92400e })
+    );
+    chestMesh.position.y = 0.45;
+    monkeyGroup.add(chestMesh);
+
+    monkeyGroup.position.set(-1.8, 0, 0);
+    worldGroup.add(monkeyGroup);
+
+    // Rương báu / Đích 3D
+    const chest3D = new THREE.Mesh(
+      new THREE.BoxGeometry(1.15, 0.85, 0.9),
+      new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.35, roughness: 0.4 })
+    );
+    chest3D.position.set(1.8, 0.42, 0);
+    worldGroup.add(chest3D);
+
+    // Các cột trang trí 3D xung quanh
+    const propGroup = new THREE.Group();
+    worldGroup.add(propGroup);
+
+    function build3DProps(lvl) {
+      while (propGroup.children.length > 0) propGroup.remove(propGroup.children[0]);
+      const theme = lvl % 3;
+      if (theme === 1) {
+        scene.background = new THREE.Color(0x0ea5e9);
+        groundMat.color.setHex(0x15803d);
+      } else if (theme === 2) {
+        scene.background = new THREE.Color(0x1e1b4b);
+        groundMat.color.setHex(0x334155);
+      } else {
+        scene.background = new THREE.Color(0x451a03);
+        groundMat.color.setHex(0x78350f);
+      }
+
+      const colors = [0x38bdf8, 0x4ade80, 0xfbbf24, 0xf43f5e, 0xa78bfa];
+      for (let i = 0; i < 4; i++) {
+        const angle = (i / 4) * Math.PI * 2 + lvl * 0.4;
+        const h = 0.7 + ((lvl + i) % 3) * 0.45;
+        const mesh = new THREE.Mesh(
+          i % 2 === 0 ? new THREE.BoxGeometry(0.6, h, 0.6) : new THREE.ConeGeometry(0.45, h + 0.3, 8),
+          new THREE.MeshStandardMaterial({ color: colors[(lvl + i) % colors.length], roughness: 0.5 })
+        );
+        mesh.position.set(Math.cos(angle) * 3.1, h / 2, Math.sin(angle) * 2.1);
+        propGroup.add(mesh);
+      }
+    }
+
+    // Xoay 3D bằng chuột / chạm vuốt
+    let targetRotY = 0;
+    let isDragging = false;
+    let lastX = 0;
+    container3D.addEventListener('pointerdown', e => { isDragging = true; lastX = e.clientX; });
+    window.addEventListener('pointerup', () => isDragging = false);
+    window.addEventListener('pointermove', e => {
+      if (!isDragging) return;
+      targetRotY += (e.clientX - lastX) * 0.01;
+      lastX = e.clientX;
+    });
+
+    window.addEventListener('resize', () => {
+      const w = container3D.clientWidth;
+      const h = container3D.clientHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+
+    let happyBounce = 0;
+    let clockTime = 0;
+    function animate3D() {
+      requestAnimationFrame(animate3D);
+      clockTime += 0.03;
+      worldGroup.rotation.y += (targetRotY - worldGroup.rotation.y) * 0.1;
+      if (!isDragging) targetRotY += 0.0025;
+
+      // Chú khỉ nhún nhẹ (nhảy cao khi thắng màn)
+      const jump = happyBounce > 0 ? Math.abs(Math.sin(clockTime * 6)) * 1.1 : Math.sin(clockTime * 2.2) * 0.08;
+      if (happyBounce > 0) happyBounce--;
+      monkeyGroup.position.y = jump;
+      chest3D.rotation.y = Math.sin(clockTime) * 0.12;
+      renderer.render(scene, camera);
+    }
+    animate3D();
+
+    // ============== PHẦN 2: LOGIC 100 MÀN GIẢI ĐỐ ==============
+    const TOTAL = 100;
+    const SAVE_KEY = 'chu_khi_buon_3d_100man';
     let saved = { current: 1, maxUnlocked: 1 };
     try {
       const raw = JSON.parse(localStorage.getItem(SAVE_KEY));
@@ -423,7 +497,6 @@
     let selectedItem = null;
     let currentHint = '';
 
-    const stage2d = document.getElementById('stage2d');
     const monkeyAvatar = document.getElementById('monkeyAvatar');
     const stageSub = document.getElementById('stageSub');
     const storyText = document.getElementById('storyText');
@@ -461,7 +534,7 @@
 
     function renderInv() {
       if (inventory.length === 0) {
-        invList.innerHTML = '<span style="color:#64748b;font-size:0.76rem;">Trống</span>';
+        invList.innerHTML = '<span style="color:#64748b;font-size:0.75rem;">Trống</span>';
         return;
       }
       invList.innerHTML = '';
@@ -480,10 +553,10 @@
 
     function winLevel(msg) {
       monkeyAvatar.textContent = '😄';
-      monkeyAvatar.classList.add('happy');
+      happyBounce = 90;
       if (currentLevel === maxUnlocked && maxUnlocked < TOTAL) maxUnlocked++;
       save();
-      winTitle.textContent = currentLevel === TOTAL ? 'CHÚC MỪNG PHÁ ĐẢO 100 MÀN!' : `HOÀN THÀNH MÀN ${currentLevel}!`;
+      winTitle.textContent = currentLevel === TOTAL ? 'PHÁ ĐẢO 100 MÀN 3D!' : `HOÀN THÀNH MÀN ${currentLevel}!`;
       winDesc.textContent = msg;
       nextBtn.textContent = currentLevel === TOTAL ? 'Chơi lại từ Màn 1' : 'Màn tiếp theo →';
       winOverlay.classList.add('show');
@@ -496,7 +569,7 @@
 
     function makeObj(icon, label, fn) {
       const div = document.createElement('div');
-      div.className = 'obj-2d';
+      div.className = 'obj-btn';
       div.innerHTML = `<div class="ico">${icon}</div><div class="lbl">${label}</div>`;
       div.onclick = fn;
       return div;
@@ -505,27 +578,21 @@
     function loadLevel(lvl) {
       currentLevel = lvl;
       save();
+      build3DProps(lvl);
       inventory = [];
       selectedItem = null;
       renderInv();
       monkeyAvatar.textContent = '😢';
-      monkeyAvatar.classList.remove('happy');
       winOverlay.classList.remove('show');
       playArea.innerHTML = '';
 
-      // Đổi bối cảnh 2D theo màn
-      stage2d.className = 'stage-2d';
-      if (lvl % 3 === 2) stage2d.classList.add('theme-cave');
-      else if (lvl % 3 === 0) stage2d.classList.add('theme-temple');
-
-      const type = (lvl - 1) % 6; // 6 dạng câu đố luân phiên
+      const type = (lvl - 1) % 6;
 
       if (type === 0) {
-        // Dạng 1: Tìm vật phẩm & mở khóa 2D
-        stageSub.textContent = `Màn ${lvl} / 100 • Tìm & Mở Khóa`;
-        storyText.textContent = `Chú khỉ bị kẹt trước rương báu màn ${lvl}. Hãy lật đồ vật xung quanh để tìm chìa khóa!`;
-        const hiders = ['🌿', '🪨', '🛢️', '📦', '🪵', '🌵'];
-        const names = ['Bụi cỏ', 'Tảng đá', 'Thùng gỗ', 'Hộp cũ', 'Khúc cây', 'Xương rồng'];
+        stageSub.textContent = `Màn ${lvl} / 100 • Tìm & Mở Khóa 3D`;
+        storyText.textContent = `Tìm chìa khóa giấu quanh đảo 3D để mở rương báu màn ${lvl}!`;
+        const hiders = ['🌿', '🪨', '🛢️', '📦', '🪵'];
+        const names = ['Bụi cỏ', 'Tảng đá', 'Thùng gỗ', 'Hộp cũ', 'Khúc cây'];
         const count = Math.min(5, 3 + Math.floor(lvl / 25));
         const keyIdx = Math.floor(seededRandom(lvl) * count);
         let found = false;
@@ -533,35 +600,24 @@
 
         for (let i = 0; i < count; i++) {
           playArea.appendChild(makeObj(hiders[i], names[i], () => {
-            if (i === keyIdx && !found) {
-              found = true;
-              addItem('key', '🔑', 'Chìa khóa');
-            } else {
-              setMsg(`Không có gì ở ${names[i]} đâu.`);
-            }
+            if (i === keyIdx && !found) { found = true; addItem('key', '🔑', 'Chìa khóa'); }
+            else setMsg(`Không có gì ở ${names[i]}.`);
           }));
         }
         playArea.appendChild(makeObj('🧰', 'Rương báu', () => {
-          if (selectedItem === 'key') {
-            removeItem('key');
-            winLevel(`Bạn đã tìm đúng chìa khóa và mở rương màn ${lvl}!`);
-          } else {
-            setMsg('Rương bị khóa! Hãy tìm và chọn Chìa khóa trong túi đồ.');
-          }
+          if (selectedItem === 'key') { removeItem('key'); winLevel(`Đã mở rương màn ${lvl}!`); }
+          else setMsg('Rương bị khóa! Cần chọn Chìa khóa.');
         }));
       }
       else if (type === 1) {
-        // Dạng 2: Bảng Đèn Liên Hoàn
         stageSub.textContent = `Màn ${lvl} / 100 • Đèn Liên Hoàn`;
-        storyText.textContent = 'Bấm 1 đèn sẽ đảo trạng thái chính nó và đèn kề cạnh. Hãy bật SÁNG tất cả bóng đèn!';
-        const n = lvl < 20 ? 3 : (lvl < 60 ? 4 : 5);
+        storyText.textContent = 'Bấm 1 đèn sẽ đảo trạng thái chính nó và đèn kề cạnh. Bật SÁNG tất cả!';
+        const n = lvl < 25 ? 3 : (lvl < 65 ? 4 : 5);
         const lights = Array.from({ length: n }, (_, i) => i % 2 === 0);
-        currentHint = 'Bấm lần lượt các bóng đèn đang tối ở ngoài cùng hoặc ở giữa để đồng bộ ánh sáng xanh lá!';
+        currentHint = 'Thử bấm các bóng đèn tối để đồng bộ cả dãy sang màu xanh!';
 
-        const row = document.createElement('div');
-        row.className = 'grid-row';
         function draw() {
-          row.innerHTML = '';
+          playArea.innerHTML = '';
           lights.forEach((on, i) => {
             const b = document.createElement('button');
             b.className = 'pad-btn' + (on ? ' on' : '');
@@ -571,163 +627,119 @@
               if (i > 0) lights[i - 1] = !lights[i - 1];
               if (i < n - 1) lights[i + 1] = !lights[i + 1];
               draw();
-              if (lights.every(Boolean)) {
-                setTimeout(() => winLevel(`Quá siêu! Bạn đã bật sáng cả ${n} bóng đèn.`), 180);
-              }
+              if (lights.every(Boolean)) setTimeout(() => winLevel('Tất cả đèn đã sáng!'), 180);
             };
-            row.appendChild(b);
+            playArea.appendChild(b);
           });
         }
         draw();
-        playArea.appendChild(row);
       }
       else if (type === 2) {
-        // Dạng 3: Quy Luật Số
         stageSub.textContent = `Màn ${lvl} / 100 • Quy Luật Số`;
         const a = 2 + Math.floor(seededRandom(lvl) * 8);
         const d = 2 + Math.floor(lvl / 10);
         const seq = [a, a + d, a + 2 * d, a + 3 * d];
         const ans = a + 4 * d;
-        storyText.textContent = `Cổng đá hiện dãy số bí ẩn: ${seq.join(' — ')} — ?`;
-        currentHint = `Mỗi số tiếp theo cộng thêm ${d}. Đáp án là ${ans}.`;
-
-        const box = document.createElement('div');
-        box.className = 'code-box';
-        box.innerHTML = `<input type="number" id="ansInp" placeholder="Nhập số tiếp theo" inputmode="numeric"/><button id="subBtn">MỞ CỔNG</button>`;
-        playArea.appendChild(box);
+        storyText.textContent = `Giải quy luật dãy số: ${seq.join(' — ')} — ?`;
+        currentHint = `Mỗi số cộng thêm ${d}. Đáp án là ${ans}.`;
+        playArea.innerHTML = `<div class="code-box"><input type="number" id="ansInp" placeholder="Nhập số..." inputmode="numeric"/><button id="subBtn">MỞ</button></div>`;
         document.getElementById('subBtn').onclick = () => {
-          if (Number(document.getElementById('ansInp').value) === ans) {
-            winLevel(`Chuẩn xác! Số tiếp theo là ${ans}.`);
-          } else {
-            setMsg('Sai rồi! Tính kỹ khoảng cách giữa các số nhé.');
-          }
+          if (Number(document.getElementById('ansInp').value) === ans) winLevel(`Chính xác! Đáp án là ${ans}.`);
+          else setMsg('Sai rồi! Thử lại nhé.');
         };
       }
       else if (type === 3) {
-        // Dạng 4: Trí Nhớ Thứ Tự Đèn
-        stageSub.textContent = `Màn ${lvl} / 100 • Trí Nhớ 2D`;
+        stageSub.textContent = `Màn ${lvl} / 100 • Trí Nhớ Màu`;
         const icons = ['🔴', '🟡', '🟢', '🔵'];
         const len = Math.min(6, 3 + Math.floor(lvl / 25));
         const pattern = Array.from({ length: len }, (_, i) => Math.floor(seededRandom(lvl + i * 7) * 4));
-        let userStep = 0;
-        let playingSeq = false;
-        currentHint = `Thứ tự màu: ${pattern.map(i => icons[i]).join(' ')}`;
-        storyText.textContent = 'Nhấn "Xem lại tín hiệu" rồi chạm lại đúng thứ tự các nút màu!';
+        let step = 0, busy = false;
+        currentHint = `Thứ tự: ${pattern.map(i => icons[i]).join(' ')}`;
+        storyText.textContent = 'Bấm "Xem tín hiệu" rồi chạm lại đúng thứ tự các màu!';
 
-        const wrap = document.createElement('div');
-        wrap.style.display = 'flex';
-        wrap.style.flexDirection = 'column';
-        wrap.style.alignItems = 'center';
-        wrap.style.gap = '12px';
-
-        const row = document.createElement('div');
-        row.className = 'grid-row';
         const btns = icons.map((ic, i) => {
           const b = document.createElement('button');
           b.className = 'pad-btn';
           b.textContent = ic;
           b.onclick = () => {
-            if (playingSeq) return;
-            if (i === pattern[userStep]) {
-              userStep++;
-              setMsg(`Đúng ${userStep}/${len}!`);
-              if (userStep === len) winLevel('Trí nhớ tuyệt vời!');
+            if (busy) return;
+            if (i === pattern[step]) {
+              step++;
+              setMsg(`Đúng ${step}/${len}!`);
+              if (step === len) winLevel('Trí nhớ quá đỉnh!');
             } else {
-              userStep = 0;
-              setMsg('Nhầm thứ tự rồi! Bấm lại từ đầu nhé.');
+              step = 0;
+              setMsg('Nhầm thứ tự rồi! Bấm lại từ đầu.');
             }
           };
-          row.appendChild(b);
+          playArea.appendChild(b);
           return b;
         });
 
-        const replayBtn = document.createElement('button');
-        replayBtn.className = 'btn gold';
-        replayBtn.textContent = '▶ Xem tín hiệu';
-        replayBtn.onclick = async () => {
-          if (playingSeq) return;
-          playingSeq = true;
-          userStep = 0;
+        const replay = document.createElement('button');
+        replay.className = 'btn gold';
+        replay.textContent = '▶ Xem tín hiệu';
+        replay.onclick = async () => {
+          if (busy) return;
+          busy = true; step = 0;
           for (const p of pattern) {
             btns[p].classList.add('flash');
-            await new Promise(r => setTimeout(r, 420));
+            await new Promise(r => setTimeout(r, 400));
             btns[p].classList.remove('flash');
-            await new Promise(r => setTimeout(r, 180));
+            await new Promise(r => setTimeout(r, 170));
           }
-          playingSeq = false;
-          setMsg('Đến lượt bạn chạm lại!');
+          busy = false;
+          setMsg('Đến lượt bạn!');
         };
-
-        wrap.append(row, replayBtn);
-        playArea.appendChild(wrap);
+        playArea.appendChild(replay);
       }
       else if (type === 4) {
-        // Dạng 5: Toán Học Biểu Tượng
         stageSub.textContent = `Màn ${lvl} / 100 • Toán Biểu Tượng`;
         const x = 2 + Math.floor(seededRandom(lvl) * 7);
         const y = 3 + Math.floor(seededRandom(lvl + 3) * 8);
         const ans = x + y * 2;
-        storyText.textContent = `🍎 + 🍎 = ${x * 2}  |  🍎 + 🍌 = ${x + y}  |  Hỏi: 🍎 + (🍌 × 2) = ?`;
-        currentHint = `🍎 = ${x}, 🍌 = ${y}. Đáp án = ${ans}.`;
-
-        const box = document.createElement('div');
-        box.className = 'code-box';
-        box.innerHTML = `<input type="number" id="mathInp" placeholder="Nhập đáp án" inputmode="numeric"/><button id="mathBtn">TRẢ LỜI</button>`;
-        playArea.appendChild(box);
+        storyText.textContent = `🍎 + 🍎 = ${x * 2} | 🍎 + 🍌 = ${x + y} | 🍎 + (🍌 × 2) = ?`;
+        currentHint = `🍎=${x}, 🍌=${y} → Đáp án là ${ans}.`;
+        playArea.innerHTML = `<div class="code-box"><input type="number" id="mathInp" placeholder="Đáp án..." inputmode="numeric"/><button id="mathBtn">GỬI</button></div>`;
         document.getElementById('mathBtn').onclick = () => {
-          if (Number(document.getElementById('mathInp').value) === ans) {
-            winLevel(`Chính xác! Đáp án là ${ans}.`);
-          } else {
-            setMsg('Chưa đúng! Tính lại giá trị từng loại quả nhé.');
-          }
+          if (Number(document.getElementById('mathInp').value) === ans) winLevel(`Chuẩn xác! ${ans}.`);
+          else setMsg('Chưa đúng, tính lại nhé!');
         };
       }
       else {
-        // Dạng 6: Xoay Ký Hiệu Cổ Đại
-        stageSub.textContent = `Màn ${lvl} / 100 • Xoay Biểu Tượng`;
-        storyText.textContent = 'Chạm vào từng mũi tên để xoay cho đến khi TẤT CẢ đều chỉ LÊN TRÊN (⬆️)!';
+        stageSub.textContent = `Màn ${lvl} / 100 • Xoay Cổ Ngữ`;
+        storyText.textContent = 'Chạm từng mũi tên cho đến khi TẤT CẢ đều chỉ LÊN TRÊN (⬆️)!';
         const dirs = ['⬆️', '➡️', '⬇️', '⬅️'];
         const count = lvl < 40 ? 4 : 5;
-        const state = Array.from({ length: count }, (_, i) => 1 + (i % 3));
-        currentHint = 'Cứ chạm liên tục vào các mũi tên chưa phải ⬆️ để xoay đúng hướng.';
+        const st = Array.from({ length: count }, (_, i) => 1 + (i % 3));
+        currentHint = 'Chạm liên tục vào mũi tên chưa phải ⬆️ để xoay đúng hướng.';
 
-        const row = document.createElement('div');
-        row.className = 'grid-row';
         function drawDirs() {
-          row.innerHTML = '';
-          state.forEach((d, i) => {
+          playArea.innerHTML = '';
+          st.forEach((d, i) => {
             const b = document.createElement('button');
             b.className = 'pad-btn' + (d === 0 ? ' on' : '');
             b.textContent = dirs[d];
             b.onclick = () => {
-              state[i] = (state[i] + 1) % 4;
+              st[i] = (st[i] + 1) % 4;
               drawDirs();
-              if (state.every(v => v === 0)) {
-                setTimeout(() => winLevel('Tất cả cổ ngữ đã thẳng hàng!'), 180);
-              }
+              if (st.every(v => v === 0)) setTimeout(() => winLevel('Mọi cổ ngữ đã thẳng hàng!'), 180);
             };
-            row.appendChild(b);
+            playArea.appendChild(b);
           });
         }
         drawDirs();
-        playArea.appendChild(row);
       }
-
-      setMsg('Chạm vào màn hình để giải đố!');
+      setMsg('Vuốt khung 3D để ngắm đảo, chạm nút bên dưới để giải đố!');
     }
 
     function openLevelsModal() {
       levelGrid.innerHTML = '';
       for (let i = 1; i <= TOTAL; i++) {
         const b = document.createElement('button');
-        b.className = 'lvl-btn';
-        if (i === currentLevel) b.classList.add('current');
-        else if (i < maxUnlocked) b.classList.add('done');
+        b.className = 'lvl-btn' + (i === currentLevel ? ' current' : (i < maxUnlocked ? ' done' : ''));
         b.textContent = i;
-        b.onclick = () => {
-          levelsModal.classList.remove('show');
-          loadLevel(i);
-        };
+        b.onclick = () => { levelsModal.classList.remove('show'); loadLevel(i); };
         levelGrid.appendChild(b);
       }
       levelsModal.classList.add('show');
