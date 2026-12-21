@@ -220,6 +220,7 @@
       flex-direction: column;
       gap: 7px;
       justify-content: center;
+      overflow: hidden;
     }
 
     .cell {
@@ -234,6 +235,43 @@
       gap: 3px;
       min-height: 74px;
       transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    /* Hiệu ứng trượt từng con từ trên xuống */
+    .cell.drop-in {
+      opacity: 0;
+      animation: dropIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes dropIn {
+      0% {
+        opacity: 0;
+        transform: translateY(-90px) scale(0.92);
+      }
+      72% {
+        opacity: 1;
+        transform: translateY(6px) scale(1.02);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Hiệu ứng trượt ra khỏi màn hình khi quay lượt mới */
+    .cell.drop-out {
+      animation: dropOut 0.28s ease-in forwards;
+    }
+
+    @keyframes dropOut {
+      0% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(90px);
+      }
     }
 
     .cell svg {
@@ -272,17 +310,6 @@
     .cell.scatter-cell .cell-label {
       color: #80f5ff;
       font-weight: 900;
-    }
-
-    .cell.spinning {
-      animation: reelMove 0.12s linear infinite;
-      opacity: 0.72;
-    }
-
-    @keyframes reelMove {
-      0% { transform: translateY(-5px); }
-      50% { transform: translateY(5px); }
-      100% { transform: translateY(-5px); }
     }
 
     .cell.win {
@@ -628,7 +655,6 @@
     const REEL_HEIGHTS = [4, 4, 5, 5, 4, 4];
     const MULT_LEVELS = [1, 2, 3, 5, 10];
 
-    // Bộ SVG Icon sắc nét, đồng bộ theo chủ đề Viễn Tây Hoàng Kim
     const ICONS = {
       horse: `<svg viewBox="0 0 64 64"><defs><linearGradient id="gH" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffcc80"/><stop offset="100%" stop-color="#8d4e1f"/></linearGradient></defs><path fill="url(#gH)" d="M18 52c2-12 1-20 8-28 4-5 11-9 18-10-1 4-2 6-5 8 5 1 9 4 10 9l-8 3-4-2c-4 6-3 12-1 20H18z"/><circle cx="38" cy="23" r="2.2" fill="#fff"/><path fill="#5d2e0c" d="M23 19c3-5 8-8 14-8-3 4-7 6-11 9z"/></svg>`,
       gun: `<svg viewBox="0 0 64 64"><defs><linearGradient id="gG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff176"/><stop offset="100%" stop-color="#f57f17"/></linearGradient></defs><rect x="10" y="20" width="38" height="10" rx="3" fill="url(#gG)"/><rect x="34" y="16" width="10" height="14" rx="2" fill="#ffb300"/><path fill="#8d4e1f" d="M18 30h12l-6 20h-9z"/><circle cx="24" cy="36" r="4" fill="#140c2b"/></svg>`,
@@ -721,19 +747,33 @@
       return pool[0];
     }
 
-    function renderGrid(winSet = new Set(), scatterSet = new Set(), spinning = false) {
+    // mode: 'idle' | 'drop-out' | 'drop-in' | 'win' | 'scatter'
+    function renderGrid(winSet = new Set(), scatterSet = new Set(), mode = 'idle') {
       boardEl.innerHTML = '';
       for (let c = 0; c < REEL_HEIGHTS.length; c++) {
         const colDiv = document.createElement('div');
         colDiv.className = 'reel-col';
-        for (let r = 0; r < REEL_HEIGHTS[c]; r++) {
+        const colLen = REEL_HEIGHTS[c];
+        for (let r = 0; r < colLen; r++) {
           const sym = grid[c][r];
           const cell = document.createElement('div');
           cell.className = 'cell';
           if (sym.isWild) cell.classList.add('wild-cell');
           if (sym.isScatter) cell.classList.add('scatter-cell');
-          if (spinning) cell.classList.add('spinning');
+
           const key = `${c},${r}`;
+          if (mode === 'drop-out') {
+            cell.classList.add('drop-out');
+            // Hàng dưới rơi ra trước, cột trái rơi trước
+            const delay = c * 35 + (colLen - 1 - r) * 20;
+            cell.style.animationDelay = `${delay}ms`;
+          } else if (mode === 'drop-in') {
+            cell.classList.add('drop-in');
+            // Hàng dưới rơi xuống trước, nối tiếp từng con lên trên & từng cột sang phải
+            const delay = c * 75 + (colLen - 1 - r) * 55;
+            cell.style.animationDelay = `${delay}ms`;
+          }
+
           if (winSet.has(key)) cell.classList.add('win');
           if (scatterSet.has(key)) cell.classList.add('scatter-explode');
           cell.innerHTML = `${ICONS[sym.id]}<span class="cell-label">${sym.label}</span>`;
@@ -854,12 +894,16 @@
       updateUI(0);
       playTone(240, 0.1, 'sine', 0.05);
 
-      renderGrid(new Set(), new Set(), true);
-      await sleep(340);
+      // 1. Trượt các biểu tượng cũ rơi xuống dưới
+      renderGrid(new Set(), new Set(), 'drop-out');
+      await sleep(420);
 
+      // 2. Sinh lưới mới & trượt từng con từ trên xuống nối tiếp nhau
       grid = REEL_HEIGHTS.map((h, c) => Array.from({ length: h }, () => randomSym(c)));
-      renderGrid();
+      renderGrid(new Set(), new Set(), 'drop-in');
+      await sleep(920);
 
+      // 3. Kiểm tra nổ Cascade
       while (true) {
         const { totalWin, winSet } = evaluateWays(bet);
         if (winSet.size > 0 && totalWin > 0) {
@@ -874,13 +918,14 @@
           cascade(winSet);
           if (multIndex < MULT_LEVELS.length - 1) multIndex++;
           updateUI(totalRoundWin);
-          renderGrid();
-          await sleep(230);
+          renderGrid(new Set(), new Set(), 'drop-in');
+          await sleep(850);
         } else {
           break;
         }
       }
 
+      // 4. Kiểm tra Nổ Scatter
       const scatterSet = findScatters();
       if (scatterSet.size >= 3) {
         const added = 10 + (scatterSet.size - 3) * 2;
@@ -948,9 +993,9 @@
     document.getElementById('paytableBtn').addEventListener('click', () => payModal.classList.add('show'));
     document.getElementById('closeModal').addEventListener('click', () => payModal.classList.remove('show'));
 
-    // Init
+    // Init with drop-in effect
     grid = REEL_HEIGHTS.map((h, c) => Array.from({ length: h }, () => randomSym(c)));
-    renderGrid();
+    renderGrid(new Set(), new Set(), 'drop-in');
     updateUI(0);
   </script>
 </body>
